@@ -154,11 +154,14 @@ const server = http.createServer(async (req,res) => {
           body:JSON.stringify({messages:openAiMessages})
         });
         result=await upstream.json().catch(()=>({}));
-        if (upstream.ok) result={candidates:[{content:{parts:[{text:result?.result?.response||''}]}}]};
+        if (upstream.ok) { const cfReply=result?.result?.response||result?.result?.text||result?.result?.choices?.[0]?.message?.content||result?.choices?.[0]?.message?.content||''; result={candidates:[{content:{parts:[{text:typeof cfReply==='string'?cfReply:''}]}}]}; }
       }
       if (!upstream?.ok) {
-        const apiMessage=result?.error?.message||result?.message||`Os provedores gratuitos retornaram HTTP ${upstream?.status||'desconhecido'}.`;
-        if (isUnavailable(upstream?.status,result) || lastQuotaMessage) return send(res,429,{error:'As cotas ou a capacidade dos provedores gratuitos disponíveis foram atingidas. Nenhuma cobrança foi ativada. Tente novamente mais tarde ou cadastre outra chave gratuita no Render.'});
+        const apiMessage=result?.error?.message||result?.message||`Os provedores disponíveis retornaram HTTP ${upstream?.status||'desconhecido'}.`;
+        const cfCode=result?.errors?.[0]?.code||result?.error?.code||'';
+        const cfMessage=result?.errors?.[0]?.message||result?.error?.message||apiMessage;
+        if (upstream?.status===429 || /quota|rate.?limit|resource.?exhausted|out of capacity/i.test(apiMessage) || /quota|rate.?limit|resource.?exhausted|out of capacity/i.test(cfMessage)) return send(res,429,{error:'Um ou mais provedores atingiram a cota ou estão sem capacidade no momento. '+(lastQuotaMessage?'O Gemini também informou limite de uso. ':'')+'Cloudflare: '+String(cfMessage).slice(0,180)+' (código '+String(cfCode||upstream?.status||'indisponível')+'). Nenhuma cobrança foi ativada. Tente novamente mais tarde.'});
+        if (lastQuotaMessage) return send(res,502,{error:'O Gemini atingiu um limite de uso e o provedor alternativo falhou: '+String(cfMessage).slice(0,220)+'. Confira a configuração ou tente novamente mais tarde.'});
         return send(res,502,{error:apiMessage});
       }
       let reply=(result.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
@@ -183,7 +186,8 @@ const server = http.createServer(async (req,res) => {
             body:JSON.stringify({messages:cfMessages,max_tokens:512,temperature:0.4})
           });
           const cfData=await cfResponse.json().catch(()=>({}));
-          const cfText=(cfData?.result?.response||cfData?.result?.text||'').trim();
+          const cfReply=cfData?.result?.response||cfData?.result?.text||cfData?.result?.choices?.[0]?.message?.content||cfData?.choices?.[0]?.message?.content||'';
+          const cfText=(typeof cfReply==='string'?cfReply:'').trim();
           if (cfResponse.ok && cfText) {
             const synthesis=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{
               method:'POST',
