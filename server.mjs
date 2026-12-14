@@ -126,6 +126,7 @@ const server = http.createServer(async (req,res) => {
           body:JSON.stringify({model:'openrouter/free',messages:openRouterMessages,temperature:0.7,max_tokens:1024})
         });
         result=await upstream.json().catch(()=>({}));
+        if (upstream.ok) result={candidates:[{content:{parts:[{text:result?.choices?.[0]?.message?.content||''}]}}]};
       }
       const openAiMessages=[
         {role:'system',content:'Você é Órbita, assistente de IA em português do Brasil. Responda de forma clara, útil e breve por padrão. Não invente fatos, fontes ou ações. Preserve segurança, privacidade e legalidade.'+(ownerTestPlan==='premium'?' No modo Premium, aprofunde análises e explique problemas complexos com rigor.':ownerTestPlan==='unrestricted'?' No modo privado sem Restrições, use tom informal e direto quando apropriado, mantendo as regras de segurança e legalidade.':'')},
@@ -155,7 +156,11 @@ const server = http.createServer(async (req,res) => {
         return send(res,502,{error:apiMessage});
       }
       let reply=(result.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
-      if (!reply) return send(res,502,{error:'A IA retornou uma resposta vazia. Tente novamente.'});
+      if (!reply) {
+        const finish=result?.candidates?.[0]?.finishReason||result?.choices?.[0]?.finish_reason||'';
+        const detail=result?.error?.message||result?.message||'';
+        return send(res,502,{error:'O provedor de IA não entregou texto nesta tentativa.'+(finish?' Motivo: '+finish+'.':'')+(detail?' Detalhe: '+detail.slice(0,240):'')+' Tente novamente.'});
+      }
       if (shouldSearch) {
         const grounding=result.candidates?.[0]?.groundingMetadata;
         const sources=(grounding?.groundingChunks||[]).map(item=>item.web).filter(item=>item?.uri&&item?.title);
