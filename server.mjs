@@ -93,6 +93,7 @@ const server = http.createServer(async (req,res) => {
       let upstream=null;
       let result={};
       let lastQuotaMessage='';
+      let geminiText='';
       if (process.env.GEMINI_API_KEY) for (const candidateModel of fallbackModels) {
         upstream=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidateModel)}:generateContent`,{
           method:'POST',
@@ -105,7 +106,12 @@ const server = http.createServer(async (req,res) => {
           })
         });
         result=await upstream.json().catch(()=>({}));
-        if (upstream.ok) break;
+        geminiText=(result.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+        if (upstream.ok && geminiText) break;
+        if (upstream.ok && !geminiText) {
+          upstream={ok:false,status:502};
+          continue;
+        }
         const apiMessage=result?.error?.message||`A API do Gemini retornou HTTP ${upstream.status}.`;
         if (upstream.status===429 || /quota|rate.?limit|resource.?exhausted/i.test(apiMessage)) {
           lastQuotaMessage=apiMessage;
@@ -113,7 +119,6 @@ const server = http.createServer(async (req,res) => {
         }
         break;
       }
-      const geminiText=(result.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
       if (upstream?.ok && !geminiText) upstream={ok:false,status:502};
       if (!upstream?.ok && process.env.OPENROUTER_API_KEY) {
         const openRouterMessages=[
