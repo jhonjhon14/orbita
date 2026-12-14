@@ -70,7 +70,6 @@ const server = http.createServer(async (req,res) => {
   }
   if (req.method==='POST' && url.pathname==='/api/chat') {
     if (limited(req.socket.remoteAddress || 'unknown')) return send(res,429,{error:'Muitas mensagens em pouco tempo. Aguarde um minuto e tente novamente.'});
-    if (!process.env.GEMINI_API_KEY) return send(res,503,{error:'O servidor está pronto, mas falta configurar GEMINI_API_KEY no painel de hospedagem.'});
     try {
       const body=await readBody(req);
       if (!Array.isArray(body.messages)||!body.messages.length) return send(res,400,{error:'Envie uma mensagem para começar.'});
@@ -94,7 +93,7 @@ const server = http.createServer(async (req,res) => {
       let upstream=null;
       let result={};
       let lastQuotaMessage='';
-      for (const candidateModel of fallbackModels) {
+      if (process.env.GEMINI_API_KEY) for (const candidateModel of fallbackModels) {
         upstream=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidateModel)}:generateContent`,{
           method:'POST',
           headers:{'x-goog-api-key':process.env.GEMINI_API_KEY,'Content-Type':'application/json'},
@@ -114,6 +113,8 @@ const server = http.createServer(async (req,res) => {
         }
         break;
       }
+      const geminiText=(result.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+      if (upstream?.ok && !geminiText) upstream={ok:false,status:502};
       if (!upstream?.ok && process.env.OPENROUTER_API_KEY) {
         const openRouterMessages=[
           {role:'system',content:'Você é Órbita, assistente de IA em português do Brasil. Responda de forma clara, útil e breve por padrão. Não invente fatos, fontes ou ações. Preserve segurança, privacidade e legalidade.'+(ownerTestPlan==='premium'?' No modo Premium, aprofunde análises e explique problemas complexos com rigor.':ownerTestPlan==='unrestricted'?' No modo privado sem Restrições, use tom informal e direto quando apropriado, mantendo as regras de segurança e legalidade.':'')},
