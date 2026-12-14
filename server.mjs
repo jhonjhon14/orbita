@@ -47,7 +47,7 @@ const server = http.createServer(async (req,res) => {
         return {role:m.role==='assistant'?'model':'user',parts:[{text:content}]};
       });
       if (messages.at(-1).role!=='user') return send(res,400,{error:'A última mensagem precisa ser do usuário.'});
-      const model=process.env.GEMINI_MODEL||'gemini-2.5-flash';
+      const model=process.env.GEMINI_MODEL||'gemini-3.5-flash-lite';
       const upstream=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{
         method:'POST',
         headers:{'x-goog-api-key':process.env.GEMINI_API_KEY,'Content-Type':'application/json'},
