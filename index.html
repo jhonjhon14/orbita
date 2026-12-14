@@ -85,6 +85,18 @@
   <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Sua conta</div><h1 style="font-size:34px;margin:5px 0">Meu perfil</h1></div></div>
   <div class="card profilecard"><div class="profilephoto" id="profilePhoto">✦</div><div><h2 id="profileTitle" style="margin:0 0 5px">Meu perfil</h2><div class="muted">Seu espaço na Órbita</div></div></div>
   <div class="card profileedit" style="margin-top:16px">
+   <h2 style="margin-top:0">Plano da conta</h2>
+   <p class="muted">Escolha um plano para visualizar a experiência correspondente. A seleção abaixo é apenas uma prévia local e não confirma assinatura nem libera recursos pagos.</p>
+   <label for="profilePlan">Plano para teste</label>
+   <select class="field" id="profilePlan">
+    <option value="free">Grátis — 5 imagens por dia (limite planejado)</option>
+    <option value="premium">Premium — 25 imagens por dia (limite planejado)</option>
+    <option value="unrestricted">Premium sem Restrições — 35 imagens por dia (limite planejado)</option>
+   </select>
+   <button class="btn primary" type="button" onclick="saveProfilePlan()">Salvar escolha</button>
+   <div class="notice" id="profilePlanStatus" aria-live="polite">Plano selecionado: Grátis. Os limites de imagem e os benefícios pagos ainda não estão ativos.</div>
+  </div>
+  <div class="card profileedit" style="margin-top:16px">
    <label for="photoInput">Foto de perfil</label><input class="field" id="photoInput" type="file" accept="image/*">
    <label for="titleInput">Seu título</label><input class="field" id="titleInput" maxlength="32" placeholder="Ex.: Explorador de ideias">
    <button class="btn primary" onclick="saveProfile()">Salvar perfil</button><span id="profileMessage" class="muted" style="font-size:12px;margin-left:10px" aria-live="polite"></span>
@@ -139,11 +151,25 @@ async function createPix(product){
  catch(error){document.getElementById('pixDescription').textContent=error.message;status.textContent='O responsável ainda precisa configurar os dados Pix no servidor.';}
 }
 async function copyPix(){const code=document.getElementById('pixCode').value;if(!code)return;try{await navigator.clipboard.writeText(code);document.getElementById('pixStatus').textContent='Código Pix copiado!';}catch{document.getElementById('pixStatus').textContent='Não foi possível copiar automaticamente. Selecione e copie o código.';}}
+function applyProfilePlan(){
+ const plan=localStorage.getItem('orbitaProfilePlan')||'free';
+ const select=document.getElementById('profilePlan');
+ if(select)select.value=['free','premium','unrestricted'].includes(plan)?plan:'free';
+ const names={free:'Grátis',premium:'Premium',unrestricted:'Premium sem Restrições'};
+ const status=document.getElementById('profilePlanStatus');
+ if(status)status.textContent='Prévia selecionada: '+names[select?.value||'free']+'. Esta escolha fica salva somente neste navegador; não ativa assinatura, modelo Premium nem limites reais de imagens.';
+}
+function saveProfilePlan(){
+ const plan=document.getElementById('profilePlan').value;
+ localStorage.setItem('orbitaProfilePlan',plan);
+ applyProfilePlan();
+}
 let pendingPhoto=null;
 function applyProfile(){let title=localStorage.getItem('orbitaProfileTitle')||'Meu perfil';let photo=localStorage.getItem('orbitaProfilePhoto')||'';document.getElementById('titleInput').value=title;document.getElementById('profileTitle').textContent=title;document.getElementById('sideTitle').textContent=title;const photoMarkup=photo?'<img src="'+photo+'" alt="Foto de perfil">':'✦';document.getElementById('profilePhoto').innerHTML=photoMarkup;document.getElementById('sidePhoto').innerHTML=photoMarkup;}
 document.getElementById('photoInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){document.getElementById('profileMessage').textContent='Escolha um arquivo de imagem.';return;}if(file.size>2*1024*1024){document.getElementById('profileMessage').textContent='A imagem deve ter no máximo 2 MB.';e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{pendingPhoto=String(reader.result||'');document.getElementById('profilePhoto').innerHTML='<img src="'+pendingPhoto+'" alt="Prévia da foto">';};reader.readAsDataURL(file);});
 function saveProfile(){const title=document.getElementById('titleInput').value.trim()||'Meu perfil';localStorage.setItem('orbitaProfileTitle',title);if(pendingPhoto)localStorage.setItem('orbitaProfilePhoto',pendingPhoto);applyProfile();pendingPhoto=null;document.getElementById('photoInput').value='';document.getElementById('profileMessage').textContent='Perfil salvo neste navegador!';}
 applyProfile();
+applyProfilePlan();
 renderCommunities();
 </script>
 </body>
