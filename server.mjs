@@ -126,9 +126,31 @@ const server = http.createServer(async (req,res) => {
         });
         result=await upstream.json().catch(()=>({}));
       }
+      const openAiMessages=[
+        {role:'system',content:'Você é Órbita, assistente de IA em português do Brasil. Responda de forma clara, útil e breve por padrão. Não invente fatos, fontes ou ações. Preserve segurança, privacidade e legalidade.'+(ownerTestPlan==='premium'?' No modo Premium, aprofunde análises e explique problemas complexos com rigor.':ownerTestPlan==='unrestricted'?' No modo privado sem Restrições, use tom informal e direto quando apropriado, mantendo as regras de segurança e legalidade.':'')},
+        ...messages.map(m=>({role:m.role==='model'?'assistant':m.role,content:m.parts.map(p=>p.text||'').join('')}))
+      ];
+      const normalizeOpenAi=(data)=>({candidates:[{content:{parts:[{text:data?.choices?.[0]?.message?.content||''}]}}]});
+      const isUnavailable=(status,data)=>status===429||status>=500||/quota|rate.?limit|resource.?exhausted|overloaded|capacity/i.test(data?.error?.message||'');
+      if (!upstream?.ok && process.env.GROQ_API_KEY) {
+        upstream=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+          method:'POST',headers:{'Authorization':'Bearer '+process.env.GROQ_API_KEY,'Content-Type':'application/json'},
+          body:JSON.stringify({model:'openai/gpt-oss-20b',messages:openAiMessages,temperature:0.7,max_tokens:1024})
+        });
+        result=await upstream.json().catch(()=>({}));
+        if (upstream.ok) result=normalizeOpenAi(result);
+      }
+      if (!upstream?.ok && process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) {
+        upstream=await fetch('https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent(process.env.CF_ACCOUNT_ID)+'/ai/run/@cf/zai-org/glm-4.7-flash',{
+          method:'POST',headers:{'Authorization':'Bearer '+process.env.CF_API_TOKEN,'Content-Type':'application/json'},
+          body:JSON.stringify({messages:openAiMessages})
+        });
+        result=await upstream.json().catch(()=>({}));
+        if (upstream.ok) result={candidates:[{content:{parts:[{text:result?.result?.response||''}]}}]};
+      }
       if (!upstream?.ok) {
-        const apiMessage=result?.error?.message||`A API do Gemini retornou HTTP ${upstream?.status||'desconhecido'}.`;
-        if (upstream?.status===429 || /quota|rate.?limit|resource.?exhausted/i.test(apiMessage) || lastQuotaMessage) return send(res,429,{error:'O limite gratuito foi atingido nos modelos alternativos do Gemini também. Nenhuma cobrança foi ativada. Aguarde a renovação da cota ou confira os limites do projeto no Google AI Studio.'});
+        const apiMessage=result?.error?.message||result?.message||`Os provedores gratuitos retornaram HTTP ${upstream?.status||'desconhecido'}.`;
+        if (isUnavailable(upstream?.status,result) || lastQuotaMessage) return send(res,429,{error:'As cotas ou a capacidade dos provedores gratuitos disponíveis foram atingidas. Nenhuma cobrança foi ativada. Tente novamente mais tarde ou cadastre outra chave gratuita no Render.'});
         return send(res,502,{error:apiMessage});
       }
       let reply=(result.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
