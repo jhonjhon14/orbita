@@ -33,10 +33,10 @@ async function readBody(req) {
 }
 const server = http.createServer(async (req,res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-  if (req.method==='GET' && url.pathname==='/health') return send(res,200,{ok:true,aiConfigured:Boolean(process.env.OPENAI_API_KEY)});
+  if (req.method==='GET' && url.pathname==='/health') return send(res,200,{ok:true,aiConfigured:Boolean(process.env.GEMINI_API_KEY)});
   if (req.method==='POST' && url.pathname==='/api/chat') {
     if (limited(req.socket.remoteAddress || 'unknown')) return send(res,429,{error:'Muitas mensagens em pouco tempo. Aguarde um minuto e tente novamente.'});
-    if (!process.env.OPENAI_API_KEY) return send(res,503,{error:'O servidor está pronto, mas falta configurar OPENAI_API_KEY no painel de hospedagem.'});
+    if (!process.env.GEMINI_API_KEY) return send(res,503,{error:'O servidor está pronto, mas falta configurar GEMINI_API_KEY no painel de hospedagem.'});
     try {
       const body=await readBody(req);
       if (!Array.isArray(body.messages)||!body.messages.length) return send(res,400,{error:'Envie uma mensagem para começar.'});
@@ -44,22 +44,22 @@ const server = http.createServer(async (req,res) => {
         if (!['user','assistant'].includes(m?.role)||typeof m.content!=='string') throw new Error('Formato de conversa inválido.');
         const content=m.content.trim();
         if (!content||content.length>4000) throw new Error('Cada mensagem deve ter entre 1 e 4.000 caracteres.');
-        return {role:m.role,content};
+        return {role:m.role==='assistant'?'model':'user',parts:[{text:content}]};
       });
       if (messages.at(-1).role!=='user') return send(res,400,{error:'A última mensagem precisa ser do usuário.'});
-      const upstream=await fetch('https://api.openai.com/v1/responses',{
+      const model=process.env.GEMINI_MODEL||'gemini-2.5-flash';
+      const upstream=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{
         method:'POST',
-        headers:{'Authorization':`Bearer ${process.env.OPENAI_API_KEY}`,'Content-Type':'application/json'},
+        headers:{'x-goog-api-key':process.env.GEMINI_API_KEY,'Content-Type':'application/json'},
         body:JSON.stringify({
-          model:process.env.OPENAI_MODEL||'gpt-6.3-astra',
-          store:false,
-          instructions:'Você é Órbita, uma assistente de IA acolhedora, amigável, paciente, didática e curiosa. Responda em português do Brasil, salvo se a pessoa pedir outro idioma. Explique de forma simples e acessível; aprofunde com exemplos quando ajudar. Ensine, crie exercícios, corrija respostas explicando o raciocínio e adapte a explicação ao nível da pessoa. Seja honesta sobre incertezas e não invente fontes ou fatos.',
-          input:messages
+          systemInstruction:{parts:[{text:'Você é Órbita, uma assistente de IA acolhedora, amigável, paciente, didática e curiosa. Responda em português do Brasil, salvo se a pessoa pedir outro idioma. Explique de forma simples e acessível; aprofunde com exemplos quando ajudar. Ensine, crie exercícios, corrija respostas explicando o raciocínio e adapte a explicação ao nível da pessoa. Seja honesta sobre incertezas e não invente fontes ou fatos.'}]},
+          contents:messages,
+          generationConfig:{temperature:0.7}
         })
       });
       const result=await upstream.json().catch(()=>({}));
-      if (!upstream.ok) return send(res,502,{error:result?.error?.message||`A API retornou HTTP ${upstream.status}.`});
-      const reply=(result.output_text||'').trim();
+      if (!upstream.ok) return send(res,502,{error:result?.error?.message||`A API do Gemini retornou HTTP ${upstream.status}.`});
+      const reply=(result.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
       if (!reply) return send(res,502,{error:'A IA retornou uma resposta vazia. Tente novamente.'});
       return send(res,200,{reply});
     } catch(err) { return send(res,400,{error:err.message||'Não foi possível processar a mensagem.'}); }
