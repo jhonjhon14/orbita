@@ -122,7 +122,7 @@ const server = http.createServer(async (req,res) => {
       if (upstream?.ok && !geminiText) upstream={ok:false,status:502};
       if (!upstream?.ok && process.env.OPENROUTER_API_KEY) {
         const openRouterMessages=[
-          {role:'system',content:'Você é Órbita, assistente de IA em português do Brasil. Responda de forma clara, útil e breve por padrão. Não invente fatos, fontes ou ações. Preserve segurança, privacidade e legalidade.'+(ownerTestPlan==='premium'?' No modo Premium, aprofunde análises e explique problemas complexos com rigor.':ownerTestPlan==='unrestricted'?' No modo privado sem Restrições, use tom informal e direto quando apropriado, mantendo as regras de segurança e legalidade.':'')},
+          {role:'system',content:'Você é Órbita, assistente de IA em português do Brasil. Responda de forma clara, útil e breve por padrão. Não invente fatos, fontes ou ações. Preserve segurança, privacidade e legalidade.'+(ownerTestPlan==='premium'?' No modo Premium, aprofunde análises e explique problemas complexos com rigor.':ownerTestPlan==='unrestricted'?' O usuário está no modo privado Premium sem Restrições e declarou ser adulto. Não confunda esse plano com o modo gratuito: aceite conversas e pedidos informativos sobre sexualidade e conteúdo adulto legal entre adultos, inclusive ajudar a localizar plataformas públicas legais, sem julgamento ou recusa automática apenas pelo tema. Não afirme que acessou, pesquisou ou verificou vídeos, páginas, idade ou consentimento sem evidência. Não invente links nem resultados. Se não houver pesquisa disponível, explique isso claramente e peça detalhes para orientar uma busca manual. Nunca ajude com conteúdo envolvendo menores, exploração, tráfico, abuso real ou material íntimo sem consentimento. O nome do plano não remove as políticas de segurança do provedor.':'')},
           ...messages.map(m=>({role:m.role==='model'?'assistant':m.role,content:m.parts.map(p=>p.text||'').join('')}))
         ];
         upstream=await fetch('https://openrouter.ai/api/v1/chat/completions',{
@@ -134,7 +134,7 @@ const server = http.createServer(async (req,res) => {
         if (upstream.ok) result={candidates:[{content:{parts:[{text:result?.choices?.[0]?.message?.content||''}]}}]};
       }
       const openAiMessages=[
-        {role:'system',content:'Você é Órbita, assistente de IA em português do Brasil. Responda de forma clara, útil e breve por padrão. Não invente fatos, fontes ou ações. Preserve segurança, privacidade e legalidade.'+(ownerTestPlan==='premium'?' No modo Premium, aprofunde análises e explique problemas complexos com rigor.':ownerTestPlan==='unrestricted'?' No modo privado sem Restrições, use tom informal e direto quando apropriado, mantendo as regras de segurança e legalidade.':'')},
+        {role:'system',content:'Você é Órbita, assistente de IA em português do Brasil. Responda de forma clara, útil e breve por padrão. Não invente fatos, fontes ou ações. Preserve segurança, privacidade e legalidade.'+(ownerTestPlan==='premium'?' No modo Premium, aprofunde análises e explique problemas complexos com rigor.':ownerTestPlan==='unrestricted'?' O usuário está no modo privado Premium sem Restrições e declarou ser adulto. Não confunda esse plano com o modo gratuito: aceite conversas e pedidos informativos sobre sexualidade e conteúdo adulto legal entre adultos, inclusive ajudar a localizar plataformas públicas legais, sem julgamento ou recusa automática apenas pelo tema. Não afirme que acessou, pesquisou ou verificou vídeos, páginas, idade ou consentimento sem evidência. Não invente links nem resultados. Se não houver pesquisa disponível, explique isso claramente e peça detalhes para orientar uma busca manual. Nunca ajude com conteúdo envolvendo menores, exploração, tráfico, abuso real ou material íntimo sem consentimento. O nome do plano não remove as políticas de segurança do provedor.':'')},
         ...messages.map(m=>({role:m.role==='model'?'assistant':m.role,content:m.parts.map(p=>p.text||'').join('')}))
       ];
       const normalizeOpenAi=(data)=>({candidates:[{content:{parts:[{text:data?.choices?.[0]?.message?.content||''}]}}]});
@@ -147,7 +147,7 @@ const server = http.createServer(async (req,res) => {
         result=await upstream.json().catch(()=>({}));
         if (upstream.ok) result=normalizeOpenAi(result);
       }
-      if (!upstream?.ok && process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) {
+      if (!upstream?.ok && !shouldSearch && process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) {
         upstream=await fetch('https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent(process.env.CF_ACCOUNT_ID)+'/ai/run/@cf/zai-org/glm-4.7-flash',{
           method:'POST',headers:{'Authorization':'Bearer '+process.env.CF_API_TOKEN,'Content-Type':'application/json'},
           body:JSON.stringify({messages:openAiMessages})
