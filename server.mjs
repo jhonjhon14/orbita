@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -34,6 +35,29 @@ async function readBody(req) {
 const server = http.createServer(async (req,res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (req.method==='GET' && url.pathname==='/health') return send(res,200,{ok:true,aiConfigured:Boolean(process.env.GEMINI_API_KEY)});
+  if (req.method==='GET' && url.pathname==='/api/pix') {
+    const product = url.searchParams.get('product');
+    const prices = { community: 5.00, premium: 10.00 };
+    if (!Object.hasOwn(prices, product)) return send(res,400,{error:'Produto inválido.'});
+    const key = (process.env.PIX_KEY || '').trim();
+    if (!key) return send(res,503,{error:'O Pix ainda não foi configurado pelo responsável do Órbita.'});
+    const merchant = (process.env.PIX_MERCHANT_NAME || 'ORBITA').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ').trim().slice(0,25) || 'ORBITA';
+    const city = (process.env.PIX_MERCHANT_CITY || 'BRASILIA').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ').trim().slice(0,15) || 'BRASILIA';
+    const field = (id,value) => id + String(value.length).padStart(2,'0') + value;
+    const amount = prices[product].toFixed(2);
+    const txid = 'ORB' + randomBytes(8).toString('hex').toUpperCase();
+    const merchantAccount = field('00','br.gov.bcb.pix') + field('01',key);
+    const additional = field('05',txid);
+    const payloadBase = field('00','01') + field('26',merchantAccount) + field('52','0000') + field('53','986') + field('54',amount) + field('58','BR') + field('59',merchant) + field('60',city) + field('62',additional) + '6304';
+    let crc = 0xFFFF;
+    for (let i=0;i<payloadBase.length;i++) {
+      crc ^= payloadBase.charCodeAt(i) << 8;
+      for (let bit=0;bit<8;bit++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+      crc &= 0xFFFF;
+    }
+    const copyPaste = payloadBase + crc.toString(16).toUpperCase().padStart(4,'0');
+    return send(res,200,{product,amount,currency:'BRL',copyPaste,receiver:merchant});
+  }
   if (req.method==='POST' && url.pathname==='/api/chat') {
     if (limited(req.socket.remoteAddress || 'unknown')) return send(res,429,{error:'Muitas mensagens em pouco tempo. Aguarde um minuto e tente novamente.'});
     if (!process.env.GEMINI_API_KEY) return send(res,503,{error:'O servidor está pronto, mas falta configurar GEMINI_API_KEY no painel de hospedagem.'});
