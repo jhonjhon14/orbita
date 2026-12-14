@@ -88,8 +88,11 @@ const server = http.createServer(async (req,res) => {
       if (messages.at(-1).role!=='user') return send(res,400,{error:'A última mensagem precisa ser do usuário.'});
       const lastUserText=body.messages.at(-1)?.content||'';
       const shouldSearch=ownerTestPlan==='unrestricted' && /\b(pesquis|busc|procura|encontra|link|site|vídeo|video|notícia|noticia|hoje|agora|atual|preço|preco|cotação|cotacao|tempo|clima)\b/i.test(lastUserText);
-      const model=ownerTestPlan==='premium'?(process.env.GEMINI_PREMIUM_MODEL||process.env.GEMINI_MODEL||'gemini-3.5-flash-lite'):(process.env.GEMINI_MODEL||'gemini-3.5-flash-lite');
-      const fallbackModels=[...new Set([model,'gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-2.5-flash'])];
+      const configuredModel=ownerTestPlan==='premium'?(process.env.GEMINI_PREMIUM_MODEL||process.env.GEMINI_MODEL||'gemini-3.5-flash-lite'):(process.env.GEMINI_MODEL||'gemini-3.5-flash-lite');
+      // Normalize the retired model name so stale Render environment values cannot keep breaking requests.
+      const cleanModel=String(configuredModel).replace(/^models\\//,'').trim();
+      const model=cleanModel==='gemini-2.5-flash-lite'?'gemini-3.5-flash-lite':(cleanModel||'gemini-3.5-flash-lite');
+      const fallbackModels=[...new Set([model,'gemini-3.5-flash-lite','gemini-2.5-flash'])];
       let upstream=null;
       let result={};
       let lastQuotaMessage='';
