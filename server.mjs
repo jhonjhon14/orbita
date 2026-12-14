@@ -114,6 +114,18 @@ const server = http.createServer(async (req,res) => {
         }
         break;
       }
+      if (!upstream?.ok && process.env.OPENROUTER_API_KEY) {
+        const openRouterMessages=[
+          {role:'system',content:'Você é Órbita, assistente de IA em português do Brasil. Responda de forma clara, útil e breve por padrão. Não invente fatos, fontes ou ações. Preserve segurança, privacidade e legalidade.'+(ownerTestPlan==='premium'?' No modo Premium, aprofunde análises e explique problemas complexos com rigor.':ownerTestPlan==='unrestricted'?' No modo privado sem Restrições, use tom informal e direto quando apropriado, mantendo as regras de segurança e legalidade.':'')},
+          ...messages.map(m=>({role:m.role==='model'?'assistant':m.role,content:m.parts.map(p=>p.text||'').join('')}))
+        ];
+        upstream=await fetch('https://openrouter.ai/api/v1/chat/completions',{
+          method:'POST',
+          headers:{'Authorization':'Bearer '+process.env.OPENROUTER_API_KEY,'Content-Type':'application/json','HTTP-Referer':'https://orbita-sb1r.onrender.com','X-Title':'Orbita'},
+          body:JSON.stringify({model:'openrouter/free',messages:openRouterMessages,temperature:0.7,max_tokens:1024})
+        });
+        result=await upstream.json().catch(()=>({}));
+      }
       if (!upstream?.ok) {
         const apiMessage=result?.error?.message||`A API do Gemini retornou HTTP ${upstream?.status||'desconhecido'}.`;
         if (upstream?.status===429 || /quota|rate.?limit|resource.?exhausted/i.test(apiMessage) || lastQuotaMessage) return send(res,429,{error:'O limite gratuito foi atingido nos modelos alternativos do Gemini também. Nenhuma cobrança foi ativada. Aguarde a renovação da cota ou confira os limites do projeto no Google AI Studio.'});
