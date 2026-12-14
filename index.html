@@ -111,6 +111,8 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
         <div id="avatarPreview" style="width:190px;height:210px;margin:0 auto;display:grid;place-items:center"></div><b>Seu avatar</b><div class="muted" style="font-size:12px">Escolha cabelo, roupa e acessórios para montar seu personagem.</div>
       </div>
     </div>
+    <div class="sectionhead" style="margin-top:22px"><h2>Minha hotbar</h2><span>Itens que você comprou</span></div>
+    <div class="card" id="avatarHotbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="muted">Você ainda não tem itens. Visite o Mercado!</span></div>
     <div class="tiles" style="margin-top:16px"><div class="card tile"><div class="bigico">🏅</div><h3>Conquistas</h3><p>Seus títulos, troféus e marcos.</p></div><div class="card tile"><div class="bigico">⚙️</div><h3>Preferências</h3><p>Privacidade, temas e notificações.</p></div></div>
     <div class="notice">O título Fundador Beta está reservado como parte do conceito do projeto. A atribuição real aos seus amigos acontecerá quando existir cadastro e sistema de perfis.</div>
   </section>
@@ -142,7 +144,8 @@ function marketHourSelection(){
 function renderMarket(){
  const container=document.getElementById('marketItems');
  if(!container)return;
- container.innerHTML=marketHourSelection().map(item=>'<div class="card item"><div class="itemvisual" style="'+(item.bg?'background:'+item.bg:'')+'">'+item.icon+'</div><h3>'+item.name+'</h3><p>'+item.desc+'</p><span class="price">'+item.price+' ◈</span> <button class="btn" style="float:right" onclick="buy(this,'+item.price+')">Adquirir</button></div>').join('');
+ const owned=getInventory();
+ container.innerHTML=marketHourSelection().map(item=>{const bought=owned.some(x=>x.name===item.name);return '<div class="card item"><div class="itemvisual" style="'+(item.bg?'background:'+item.bg:'')+'">'+item.icon+'</div><h3>'+item.name+'</h3><p>'+item.desc+'</p><span class="price">'+item.price+' ◈</span> <button class="btn" style="float:right" '+(bought?'disabled':'')+' onclick="buy(this,'+item.price+',&quot;'+item.name+'&quot;,&quot;'+item.icon+'&quot;)">'+(bought?'Adquirido ✓':'Adquirir')+'</button></div>';}).join('');
  updateMarketCountdown();
 }
 function updateMarketCountdown(){
@@ -166,6 +169,7 @@ function avatarSvg(){
  const hairColor=document.getElementById('avatarHairColor')?.value||'#211a18';
  const clothes=document.getElementById('avatarClothes')?.value||'#477bd1';
  const accessory=document.getElementById('avatarAccessory')?.value||'none';
+ const equipped=getEquipped();
  let hairShape='';
  if(hair==='short') hairShape='<path d="M67 94 Q58 38 119 34 Q181 37 173 100 L161 83 Q151 66 132 68 Q99 73 78 94Z" fill="'+hairColor+'"/>';
  if(hair==='curly') hairShape='<path d="M68 98 Q52 76 65 61 Q59 40 83 42 Q91 20 112 36 Q133 17 147 40 Q173 31 177 59 Q190 77 171 99 L158 78 Q143 65 126 69 Q96 69 80 94Z" fill="'+hairColor+'"/>';
@@ -179,7 +183,7 @@ function avatarSvg(){
  if(accessory==='headphones') extra='<g fill="none" stroke="#343c59" stroke-width="10"><path d="M64 103V86 Q64 35 120 35 Q176 35 176 86V103"/><rect x="56" y="94" width="18" height="38" rx="8" fill="#7e72d8" stroke="none"/><rect x="166" y="94" width="18" height="38" rx="8" fill="#7e72d8" stroke="none"/></g>';
  if(accessory==='earrings') extra='<g fill="#f4c64e"><circle cx="67" cy="128" r="6"/><circle cx="173" cy="128" r="6"/></g>';
  if(accessory==='scarf') extra='<path d="M78 174 Q119 191 162 174 L174 204 Q122 223 66 202Z" fill="#e05b63"/>';
- return '<svg viewBox="0 0 240 260" width="100%" height="100%" role="img" aria-label="Avatar personalizado" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="246" rx="82" ry="9" fill="#10182b" opacity=".35"/><path d="M35 250 Q40 184 92 177 L148 177 Q200 184 205 250Z" fill="'+clothes+'"/><path d="M94 163h52v32q-26 22-52 0Z" fill="'+skin+'"/><path d="M72 103 Q70 66 120 64 Q170 66 168 103 L162 140 Q154 173 120 178 Q86 173 78 140Z" fill="'+skin+'"/><path d="M72 111 Q54 105 62 132 Q67 145 80 140 M168 111 Q186 105 178 132 Q173 145 160 140" fill="'+skin+'"/>'+hairShape+'<ellipse cx="101" cy="117" rx="5" ry="7" fill="#29212a"/><ellipse cx="139" cy="117" rx="5" ry="7" fill="#29212a"/><path d="M109 143 Q120 153 131 143" fill="none" stroke="#8b4544" stroke-width="4" stroke-linecap="round"/><path d="M89 101 Q101 94 111 101 M129 101 Q139 94 151 101" fill="none" stroke="'+hairColor+'" stroke-width="4" stroke-linecap="round"/>'+extra+'</svg>';
+ return '<svg viewBox="0 0 240 260" width="100%" height="100%" role="img" aria-label="Avatar personalizado" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="246" rx="82" ry="9" fill="#10182b" opacity=".35"/><path d="M35 250 Q40 184 92 177 L148 177 Q200 184 205 250Z" fill="'+clothes+'"/><path d="M94 163h52v32q-26 22-52 0Z" fill="'+skin+'"/><path d="M72 103 Q70 66 120 64 Q170 66 168 103 L162 140 Q154 173 120 178 Q86 173 78 140Z" fill="'+skin+'"/><path d="M72 111 Q54 105 62 132 Q67 145 80 140 M168 111 Q186 105 178 132 Q173 145 160 140" fill="'+skin+'"/>'+hairShape+'<ellipse cx="101" cy="117" rx="5" ry="7" fill="#29212a"/><ellipse cx="139" cy="117" rx="5" ry="7" fill="#29212a"/><path d="M109 143 Q120 153 131 143" fill="none" stroke="#8b4544" stroke-width="4" stroke-linecap="round"/><path d="M89 101 Q101 94 111 101 M129 101 Q139 94 151 101" fill="none" stroke="'+hairColor+'" stroke-width="4" stroke-linecap="round"/>'+extra+(equipped?'<g><circle cx="190" cy="42" r="25" fill="#26385f" stroke="#f3d18c" stroke-width="3"/><text x="190" y="51" text-anchor="middle" font-size="25">'+equipped.icon+'</text></g>':'')+'</svg>';
 }
 function updateAvatarPreview(){
  const svg=avatarSvg();
@@ -206,6 +210,7 @@ function loadAvatar(){
 }
 ['avatarSkin','avatarHair','avatarHairColor','avatarClothes','avatarAccessory'].forEach(id=>document.getElementById(id)?.addEventListener('change',updateAvatarPreview));
 loadAvatar();
+renderHotbar();
 const labels={home:"Início",chat:"Assistente IA",study:"Modo Estudo",community:"Comunidades",market:"Mercado",profile:"Meu perfil"};
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id];window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
@@ -307,7 +312,21 @@ async function startStudyMission(){
   }
 }
 function join(b){b.textContent='Solicitação enviada';b.disabled=true;b.style.opacity='.65'}
-let coins=1250;function buy(b,c){if(coins<c){alert('Moedas demonstrativas insuficientes.');return;}coins-=c;document.querySelector('.coin').textContent='◈ '+coins.toLocaleString('pt-BR')+' moedas';b.textContent='Adquirido ✓';b.disabled=true;}
+function getInventory(){try{return JSON.parse(localStorage.getItem('orbitaInventory')||'[]')}catch(e){return []}}
+function getEquipped(){try{return JSON.parse(localStorage.getItem('orbitaEquipped')||'null')}catch(e){return null}}
+function renderHotbar(){
+ const el=document.getElementById('avatarHotbar');if(!el)return;
+ const items=getInventory(), equipped=getEquipped();
+ el.innerHTML=items.length?items.map((item,i)=>'<button class="btn '+(equipped&&equipped.name===item.name?'primary':'')+'" type="button" onclick="equipItem('+i+')" title="Equipar '+item.name+'">'+item.icon+' '+item.name+(equipped&&equipped.name===item.name?' · Equipado':' · Equipar')+'</button>').join(''):'<span class="muted">Você ainda não tem itens. Visite o Mercado!</span>';
+}
+function equipItem(index){const items=getInventory();if(!items[index])return;localStorage.setItem('orbitaEquipped',JSON.stringify(items[index]));renderHotbar();updateAvatarPreview();}
+let coins=1250;
+function buy(b,c,name,icon){
+ if(coins<c){alert('Moedas demonstrativas insuficientes.');return;}
+ coins-=c;document.querySelector('.coin').textContent='◈ '+coins.toLocaleString('pt-BR')+' moedas';
+ const items=getInventory();if(!items.some(x=>x.name===name)){items.push({name,icon});localStorage.setItem('orbitaInventory',JSON.stringify(items));}
+ b.textContent='Adquirido ✓';b.disabled=true;renderHotbar();
+}
 </script>
 </body>
 </html>
