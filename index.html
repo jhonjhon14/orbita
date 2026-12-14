@@ -3,529 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Órbita — Aprender, criar e descobrir</title>
+<title>Órbita IA</title>
 <style>
-:root{--bg:#0b1020;--panel:#121a30;--panel2:#18233e;--line:#263453;--text:#eef3ff;--muted:#9baaca;--purple:#9b8cff;--cyan:#64d8e8;--green:#7be0b1;--gold:#f4c96b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#25325d 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:24px 16px;background:#0c1326eF;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#9b8cff,#54d9e7);display:grid;place-items:center;color:#10162b;font-weight:900;font-size:20px}.brand strong{font-size:19px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:-3px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#7181a5;font-weight:800;padding:0 10px;margin-bottom:5px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;color:#aebbd8;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#202b4a;color:white}.nav .ico{width:22px;text-align:center;font-size:17px}.sidebottom{margin-top:auto;border:1px solid var(--line);background:#111b32;border-radius:15px;padding:13px}.avatarrow{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f5c96c,#f08fbd);display:grid;place-items:center;color:#25213b;font-weight:900}.muted{color:var(--muted)}.tiny{font-size:11px}.main{min-width:0;padding:26px clamp(18px,4vw,54px) 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#121b31;border-radius:999px;padding:7px 12px;font-size:12px;color:#c9d5ef}.coin{color:var(--gold)}.page{display:none}.page.active{display:block}.eyebrow{color:var(--cyan);font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;margin-bottom:24px}.hero-copy,.hero-art,.card{background:linear-gradient(145deg,#151f39,#11192e);border:1px solid var(--line);border-radius:22px}.hero-copy{padding:clamp(24px,4vw,42px)}h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0 14px}.hero-copy p{color:#b6c3df;max-width:620px;margin:0 0 22px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#202c4c;padding:10px 15px;border-radius:11px;font-weight:700}.btn.primary{background:linear-gradient(100deg,#9b8cff,#67d8e7);border:0;color:#10172c}.btn:hover{filter:brightness(1.12)}.hero-art{position:relative;overflow:hidden;min-height:250px;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,#344a80 0,#1c2c52 35%,#121a30 72%)}.planet{width:155px;height:155px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#e1c9ff,#9a8cf1 38%,#5557a8 72%,#282c65);box-shadow:0 0 65px #9185ff88, inset -18px -12px 30px #171d48;position:relative}.ring{position:absolute;width:230px;height:70px;border:9px solid #76dbe5aa;border-left-color:#c2aaff;border-bottom-color:#7e85d8;border-radius:50%;transform:rotate(-19deg)}.star{position:absolute;color:#e7eaff}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 26px}.stat{padding:17px 18px}.stat b{font-size:25px;display:block;margin:3px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:20px}.sectionhead span{color:var(--muted);font-size:12px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{padding:18px;min-height:155px;position:relative;overflow:hidden}.tile .bigico{font-size:26px}.tile h3{margin:10px 0 4px;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:12px}.tag{display:inline-block;border:1px solid #344365;color:#cbd7f3;border-radius:99px;padding:4px 8px;font-size:10px;margin-top:12px}.card{padding:20px}.chatlayout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}.chatbox{min-height:500px;display:flex;flex-direction:column}.chathead{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:15px}.boticon{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#9b8cff,#62d9e8);display:grid;place-items:center;color:#111a30;font-size:20px}.messages{padding:20px 4px;display:flex;flex-direction:column;gap:14px;flex:1}.msg{max-width:82%;padding:13px 15px;border-radius:15px;background:#1b2744;color:#e4ebff}.msg.user{align-self:flex-end;background:#3a3972}.msg small{display:block;color:#9daed3;font-size:10px;margin-bottom:4px}.compose{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:14px}.compose input{min-width:0;flex:1;background:#0c1428;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;outline:none}.sideinfo h3{margin:0 0 12px}.sideinfo p{font-size:12px;color:var(--muted)}.subjectgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.subject{padding:20px;cursor:pointer;transition:.15s}.subject:hover{transform:translateY(-2px);border-color:#7d80d7}.subject .emoji{font-size:30px}.subject h3{margin:10px 0 4px}.subject p{margin:0;color:var(--muted);font-size:12px}.studybanner{padding:28px;border-radius:20px;background:linear-gradient(115deg,#202e58,#263d67 60%,#3b376c);border:1px solid #4c5c8a;margin-bottom:18px}.studybanner h1{font-size:34px}.studybanner p{color:#d0dcf5;max-width:650px}.communitylist,.marketlist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.community{display:flex;gap:14px;align-items:center}.communityicon{width:52px;height:52px;border-radius:16px;background:#263a61;display:grid;place-items:center;font-size:24px}.community h3{margin:0}.community p{margin:3px 0;color:var(--muted);font-size:12px}.item{overflow:hidden}.itemvisual{height:115px;border-radius:13px;background:radial-gradient(circle at 35% 35%,#b8aaff,#555b9d 45%,#202b50);display:grid;place-items:center;font-size:45px;margin-bottom:13px}.item h3{margin:0 0 4px}.item p{font-size:12px;color:var(--muted);margin:0 0 12px}.price{color:var(--gold);font-weight:800}.avatar-select{display:block;width:100%;max-width:360px;margin:6px 0 14px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0c1428;color:var(--text)}#profile label{display:block;font-size:12px;color:var(--muted);font-weight:700}.profiletop{display:flex;align-items:center;gap:18px;padding:25px}.profiletop .avatar{width:120px;height:132px;font-size:25px;border-radius:18px;background:radial-gradient(circle,#354775,#17213b 70%);overflow:hidden;display:grid;place-items:center}.sidebottom .avatar:has(svg){overflow:hidden;padding:0}.profiletop .avatar:has(svg){overflow:hidden}.beta{background:#4a3b1c;color:#ffdb88;border:1px solid #80632c;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800}.notice{padding:13px 15px;border:1px solid #66552d;background:#30291b;color:#f1d99a;border-radius:12px;font-size:12px;margin-top:15px}.footer{color:#7180a1;font-size:11px;text-align:center;margin-top:35px}
-
-.admin-title{display:inline-block;margin:6px 6px 0 0;padding:5px 11px;border-radius:999px;background:linear-gradient(100deg,#f6d36e,#e99e36);color:#241a0b;border:1px solid #ffe39b;font-size:11px;font-weight:900;letter-spacing:.7px}
-.profiletop .avatar{position:relative}
-.profiletop .avatar::after{content:"ADMIN";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;padding:2px 7px;border-radius:999px;background:#f1c75f;color:#241a0b;font-size:9px;font-weight:900;letter-spacing:.6px}
-.admin-panel{border-color:#8b7137;background:linear-gradient(145deg,#1d2540,#121a30)}
-.admin-warning{margin:0 0 16px;font-size:11px}
-.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.admin-form{display:grid;gap:9px;padding:15px;border:1px solid var(--line);border-radius:15px;background:#0e172b}
-.admin-form h3{margin:0 0 4px;font-size:15px}
-.admin-form label{font-size:11px!important}
-.admin-field{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#091225;color:var(--text)}
-.admin-field:focus{outline:2px solid #8e85ef;outline-offset:1px}
-.admin-form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.admin-form-row>div{min-width:0}
-.admin-form .btn{justify-self:start}
-.admin-feedback{min-height:16px;margin:0;color:var(--green);font-size:11px}
-.color-field{height:42px;padding:4px}
-.admin-custom-list{display:grid;gap:8px}
-.admin-custom-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#101a30}
-.admin-custom-row strong{font-size:13px}
-.admin-custom-row small{display:block;color:var(--muted);font-size:11px}
-.rarity-pill{display:inline-flex;align-items:center;gap:4px;margin:0 5px 7px 0;padding:3px 8px;border:1px solid currentColor;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.2px}
-.rarity-comum{color:#b7c2d5}.rarity-incomum{color:#75d4a8}.rarity-raro{color:#73b8ff}.rarity-epico{color:#c19aff}.rarity-lendario{color:#f4cb65}.rarity-mitico{color:#ff8ac8}
-.market-rarity{margin-top:8px}
-.hotbar-rarity{display:block;font-size:9px;opacity:.9}
-@media(max-width:700px){.admin-grid{grid-template-columns:1fr}.admin-form-row{grid-template-columns:1fr 1fr}}
-@media(max-width:900px){.app{grid-template-columns:76px minmax(0,1fr)}.sidebar{padding:18px 10px}.brand{justify-content:center;padding:0}.brand div:not(.logo),.navlabel,.nav button .navtxt,.sidebottom .profiletxt,.sidebottom .tiny{display:none}.nav button{justify-content:center;padding:12px 5px}.sidebottom{padding:9px}.avatarrow{justify-content:center}.hero{grid-template-columns:1fr}.hero-art{min-height:210px}.chatlayout{grid-template-columns:1fr}.sideinfo{display:none}}
-@media(max-width:600px){.main{padding:18px 13px 35px}.top{margin-bottom:18px}.grid3,.tiles,.subjectgrid,.communitylist,.marketlist{grid-template-columns:1fr}.hero-copy{padding:23px}.hero-art{min-height:180px}.stat{padding:14px}.grid3{grid-template-columns:repeat(3,1fr);gap:7px}.stat b{font-size:19px}.stat .muted{font-size:10px}.pill.hide-mobile{display:none}.msg{max-width:95%}}
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18233e;--line:#263453;--text:#eef3ff;--muted:#9baaca;--purple:#9b8cff;--cyan:#64d8e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#25325d 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:24px 16px;background:#0c1326ef;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#9b8cff,#54d9e7);display:grid;place-items:center;color:#10162b;font-weight:900;font-size:20px}.brand strong{font-size:19px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:-3px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#7181a5;font-weight:800;padding:0 10px;margin-bottom:5px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;color:#aebbd8;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#202b4a;color:white}.nav .ico{width:22px;text-align:center;font-size:17px}.sidebottom{margin-top:auto;border:1px solid var(--line);background:#111b32;border-radius:15px;padding:13px}.avatarrow{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#27385c;display:grid;place-items:center;overflow:hidden;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.muted{color:var(--muted)}.tiny{font-size:11px}.main{min-width:0;padding:26px clamp(18px,4vw,54px) 50px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);background:#121b31;border-radius:999px;padding:7px 12px;font-size:12px;color:#c9d5ef}.page{display:none}.page.active{display:block}.eyebrow{color:var(--cyan);font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;margin-bottom:24px}.hero-copy,.hero-art,.card{background:linear-gradient(145deg,#151f39,#11192e);border:1px solid var(--line);border-radius:22px}.hero-copy{padding:clamp(24px,4vw,42px)}h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0 14px}.hero-copy p{color:#b6c3df;max-width:620px;margin:0 0 22px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#202c4c;padding:10px 15px;border-radius:11px;font-weight:700}.btn.primary{background:linear-gradient(100deg,#9b8cff,#67d8e7);border:0;color:#10172c}.btn:disabled{opacity:.55;cursor:not-allowed}.hero-art{position:relative;overflow:hidden;min-height:250px;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,#344a80 0,#1c2c52 35%,#121a30 72%)}.planet{width:155px;height:155px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#e1c9ff,#9a8cf1 38%,#5557a8 72%,#282c65);box-shadow:0 0 65px #9185ff88,inset -18px -12px 30px #171d48}.ring{position:absolute;width:230px;height:70px;border:9px solid #76dbe5aa;border-left-color:#c2aaff;border-bottom-color:#7e85d8;border-radius:50%;transform:rotate(-19deg)}.star{position:absolute;color:#e7eaff}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:20px}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.tile{padding:20px;min-height:130px}.tile .bigico{font-size:26px}.tile h3{margin:10px 0 4px}.tile p{margin:0;color:var(--muted);font-size:13px}.chatbox{min-height:calc(100vh - 170px);display:flex;flex-direction:column;padding:20px}.chathead{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:15px}.boticon{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#9b8cff,#62d9e8);display:grid;place-items:center;color:#111a30;font-size:20px}.messages{padding:20px 4px;display:flex;flex-direction:column;gap:14px;flex:1;overflow:auto}.msg{max-width:82%;padding:13px 15px;border-radius:15px;background:#1b2744;color:#e4ebff;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#3a3972}.msg small{display:block;color:#9daed3;font-size:10px;margin-bottom:4px}.compose{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:14px}.compose input{min-width:0;flex:1;background:#0c1428;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;outline:none}.profilecard{display:flex;align-items:center;gap:20px;padding:25px}.profilephoto{width:104px;height:104px;flex:0 0 104px;border-radius:50%;background:#27385c;border:2px solid #7181b4;display:grid;place-items:center;overflow:hidden;font-size:35px}.profilephoto img{width:100%;height:100%;object-fit:cover}.field{display:block;width:100%;max-width:460px;margin:8px 0 16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0c1428;color:var(--text)}label{display:block;color:var(--muted);font-size:12px;font-weight:700}.profileedit{padding:22px}.notice{padding:13px 15px;border:1px solid #344365;background:#17223b;color:#cbd7f3;border-radius:12px;font-size:12px;margin-top:15px}.footer{color:#7180a1;font-size:11px;text-align:center;margin-top:35px}
+@media(max-width:800px){.app{grid-template-columns:76px minmax(0,1fr)}.sidebar{padding:18px 10px}.brand{justify-content:center;padding:0}.brand div:not(.logo),.navlabel,.nav button .navtxt,.sidebottom .profiletxt{display:none}.nav button{justify-content:center;padding:12px 5px}.sidebottom{padding:9px}.avatarrow{justify-content:center}.hero{grid-template-columns:1fr}.hero-art{min-height:190px}}
+@media(max-width:600px){.main{padding:18px 13px 35px}.top{margin-bottom:18px}.tiles{grid-template-columns:1fr}.hero-copy{padding:23px}.hero-art{min-height:170px}.msg{max-width:95%}.chatbox{min-height:calc(100vh - 130px);padding:14px}.profilecard{align-items:flex-start;gap:13px;padding:18px}.profilephoto{width:76px;height:76px;flex-basis:76px;font-size:28px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="logo">✦</div><div><strong>órbita</strong><small>aprenda sem limites</small></div></div>
-  <div><div class="navlabel">PLATAFORMA</div><nav class="nav">
-    <button class="active" data-page="home"><span class="ico">⌂</span><span class="navtxt">Início</span></button>
-    <button data-page="chat"><span class="ico">✧</span><span class="navtxt">Assistente IA</span></button>
-    <button data-page="study"><span class="ico">◎</span><span class="navtxt">Modo Estudo</span></button>
-    <button data-page="community"><span class="ico">♧</span><span class="navtxt">Comunidades</span></button>
-    <button data-page="market"><span class="ico">◇</span><span class="navtxt">Mercado</span></button>
-  </nav></div>
-  <div><div class="navlabel">SUA CONTA</div><nav class="nav">
-    <button data-page="profile"><span class="ico">◉</span><span class="navtxt">Meu perfil</span></button>
-  </nav></div>
-  <div class="sidebottom"><div class="avatarrow"><div class="avatar">L</div><div class="profiletxt"><b style="font-size:12px">Seu perfil</b><div class="tiny muted">Explorador iniciante</div></div></div></div>
+ <div class="brand"><div class="logo">✦</div><div><strong>órbita</strong><small>sua inteligência pessoal</small></div></div>
+ <div><div class="navlabel">PLATAFORMA</div><nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span><span class="navtxt">Início</span></button>
+  <button data-page="chat"><span class="ico">✧</span><span class="navtxt">Conversar com IA</span></button>
+  <button data-page="study"><span class="ico">◎</span><span class="navtxt">Modo Estudo</span></button>
+ </nav></div>
+ <div><div class="navlabel">SUA CONTA</div><nav class="nav"><button data-page="profile"><span class="ico">◉</span><span class="navtxt">Meu perfil</span></button></nav></div>
+ <div class="sidebottom"><div class="avatarrow"><div class="avatar" id="sidePhoto">✦</div><div class="profiletxt"><b id="sideTitle" style="font-size:12px">Meu perfil</b><div class="tiny muted">Órbita IA</div></div></div></div>
 </aside>
 <main class="main">
-  <div class="top"><div class="crumb">Plataforma <span style="color:#5d6c8d">/</span> <b id="crumb">Início</b></div><div class="topright"><span class="pill coin">◈ 1.250 moedas</span><span class="pill hide-mobile">✦ Conta gratuita</span></div></div>
-
-  <section class="page active" id="home">
-    <div class="hero">
-      <div class="hero-copy"><div class="eyebrow">Seu universo de possibilidades</div><h1>Descubra. Aprenda.<br><span style="color:#a99cff">Crie seu caminho.</span></h1><p>Um lugar para conversar com uma IA, aprender sobre qualquer assunto, explorar mundos de conhecimento e encontrar pessoas com os mesmos interesses.</p><div class="actions"><button class="btn primary" onclick="go('chat')">Conversar com a IA ↗</button><button class="btn" onclick="go('study')">Explorar estudos</button></div></div>
-      <div class="hero-art"><span class="star" style="top:18%;left:17%">✦</span><span class="star" style="top:28%;right:17%;font-size:22px">·</span><span class="star" style="bottom:20%;left:25%;font-size:20px">✧</span><div class="ring"></div><div class="planet"></div></div>
-    </div>
-    <div class="grid3">
-      <div class="card stat"><span class="muted tiny">Sua jornada</span><b>0 dias</b><span class="muted tiny">Comece hoje mesmo</span></div>
-      <div class="card stat"><span class="muted tiny">Moedas disponíveis</span><b class="coin">1.250 ◈</b><span class="muted tiny">Saldo demonstrativo</span></div>
-      <div class="card stat"><span class="muted tiny">Nível atual</span><b>Explorador I</b><span class="muted tiny">Seu progresso começa aqui</span></div>
-    </div>
-    <div class="sectionhead"><h2>Por onde começar?</h2><span>Escolha uma experiência</span></div>
-    <div class="tiles">
-      <div class="card tile"><div class="bigico">✧</div><h3>Converse com a IA</h3><p>Tire dúvidas, explore ideias e receba explicações.</p><span class="tag">Assistente inteligente</span></div>
-      <div class="card tile"><div class="bigico">🪐</div><h3>Entre no Modo Estudo</h3><p>Aprenda com missões, exercícios e mundos temáticos.</p><span class="tag">Aprendizado interativo</span></div>
-      <div class="card tile"><div class="bigico">♧</div><h3>Encontre sua comunidade</h3><p>Estude em grupo, participe de desafios e faça amigos.</p><span class="tag">Aprenda junto</span></div>
-    </div>
-  </section>
-
-  <section class="page" id="chat">
-    <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Assistente pessoal</div><h1 style="font-size:34px;margin:5px 0">O que vamos descobrir?</h1></div><span>Uma IA para conversar e aprender</span></div>
-    <div class="chatlayout">
-      <div class="card chatbox"><div class="chathead"><div class="boticon">✧</div><div><b>Órbita IA</b><div class="tiny muted">Assistente de IA · pronto para conversar</div></div><span class="pill" style="margin-left:auto">● Online</span></div>
-        <div class="messages" id="messages"><div class="msg"><small>ÓRBITA IA</small>Olá! 👋 Sou sua assistente de conhecimento. Posso explicar assuntos, ajudar nos estudos ou explorar uma ideia com você. O que gostaria de descobrir?</div></div>
-        <form class="compose" id="chatForm"><input id="chatInput" type="text" placeholder="Pergunte alguma coisa..." autocomplete="off"><button class="btn primary" id="sendChatButton" type="submit">Enviar ↑</button></form>
-      </div>
-      <aside class="card sideinfo"><h3>Experimente perguntar</h3><p>🌌 Como nascem as estrelas?</p><p>🧮 Pode me ensinar frações?</p><p>🧬 O que são bactérias?</p><p>💻 Como funciona uma inteligência artificial?</p><div class="notice">Suas mensagens são enviadas ao servidor para obter respostas da IA. Se a conexão falhar, o chat mostrará o motivo.</div></aside>
-    </div>
-  </section>
-
-  <section class="page" id="study">
-    <div class="studybanner"><div class="eyebrow">Modo Estudo · sua aventura começa aqui</div><h1>Aprender pode ser uma exploração.</h1><p>Escolha um tema e entre em um ambiente que combina com o assunto. Complete missões, pratique e acompanhe sua evolução.</p><button class="btn primary" onclick="go('study');document.querySelector('.subject').click()">Montar minha trilha ↗</button></div>
-    <div class="sectionhead"><h2>Escolha seu universo</h2><span>Temas de demonstração</span></div>
-    <div class="subjectgrid">
-      <div class="card subject" onclick="subject('Astronomia','🪐','Explore planetas, estrelas, galáxias e os mistérios do universo.')"><div class="emoji">🪐</div><h3>Astronomia</h3><p>Explore o espaço, planetas e galáxias.</p><span class="tag">Missões espaciais</span></div>
-      <div class="card subject" onclick="subject('Biologia','🧬','Investigue células, bactérias, órgãos e a vida em escala microscópica.')"><div class="emoji">🧬</div><h3>Biologia</h3><p>Descubra células e organismos vivos.</p><span class="tag">Laboratório microscópico</span></div>
-      <div class="card subject" onclick="subject('Matemática','📐','Resolva desafios, padrões, problemas e enigmas matemáticos.')"><div class="emoji">📐</div><h3>Matemática</h3><p>Resolva enigmas e desafios lógicos.</p><span class="tag">Mundo dos desafios</span></div>
-      <div class="card subject" onclick="subject('História','🏛️','Viaje por civilizações, mapas, acontecimentos e épocas históricas.')"><div class="emoji">🏛️</div><h3>História</h3><p>Viaje por épocas e civilizações.</p><span class="tag">Viagem no tempo</span></div>
-      <div class="card subject" onclick="subject('Programação','💻','Aprenda lógica, código e criação de seus próprios projetos e bots.')"><div class="emoji">💻</div><h3>Programação</h3><p>Crie projetos e aprenda a programar.</p><span class="tag">Oficina de criação</span></div>
-      <div class="card subject" onclick="subject('Idiomas','🌍','Pratique vocabulário, conversação, leitura e compreensão.')"><div class="emoji">🌍</div><h3>Idiomas</h3><p>Pratique línguas com atividades.</p><span class="tag">Expedição linguística</span></div>
-    </div>
-    <div class="card" id="subjectDetail" style="display:none;margin-top:16px"><div id="subjectText"></div><button class="btn primary" id="startStudyButton" type="button" onclick="startStudyMission()">Começar missão ↗</button><div id="studyLesson" style="display:none;margin-top:18px;white-space:pre-wrap;line-height:1.7"></div></div>
-  </section>
-
-  <section class="page" id="community">
-    <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Aprender em companhia</div><h1 style="font-size:34px;margin:5px 0">Comunidades</h1></div><button class="btn primary" onclick="alert('A criação de comunidades será desenvolvida em uma próxima fase.')">＋ Criar comunidade</button></div>
-    <p class="muted">Encontre pessoas com interesses parecidos, participe de salas de estudo e converse também sobre seus hobbies.</p>
-    <div class="communitylist">
-      <div class="card community"><div class="communityicon">🔭</div><div><h3>Clube de Astronomia</h3><p>Exploração espacial · 128 membros</p><span class="tag">Pública</span></div><button class="btn" style="margin-left:auto" onclick="join(this)">Entrar</button></div>
-      <div class="card community"><div class="communityicon">🧪</div><div><h3>Laboratório de Ciências</h3><p>Experimentos e curiosidades · 86 membros</p><span class="tag">Pública</span></div><button class="btn" style="margin-left:auto" onclick="join(this)">Entrar</button></div>
-      <div class="card community"><div class="communityicon">🎮</div><div><h3>Zona Gamer</h3><p>Jogos, partidas e conversa · 214 membros</p><span class="tag">Pública</span></div><button class="btn" style="margin-left:auto" onclick="join(this)">Entrar</button></div>
-      <div class="card community"><div class="communityicon">💻</div><div><h3>Programadores Iniciantes</h3><p>Projetos e ajuda mútua · 73 membros</p><span class="tag">Pública</span></div><button class="btn" style="margin-left:auto" onclick="join(this)">Entrar</button></div>
-    </div>
-    <div class="notice">Exemplos fictícios para visualizar a experiência. Chat, voz, amizades e moderação ainda não estão conectados.</div>
-  </section>
-
-  <section class="page" id="market">
-    <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Personalize sua jornada</div><h1 style="font-size:34px;margin:5px 0">Mercado</h1></div><span>Itens demonstrativos</span></div>
-    <p class="muted">Uma loja para personalizar seu avatar e, futuramente, trocar ou negociar itens com segurança.</p>
-    <div class="sectionhead"><h2>Ofertas da hora</h2><span id="marketRefreshLabel">4 itens selecionados</span></div>
-    <div class="marketlist" id="marketItems"></div>
-    <div class="notice">Compras e saldo são apenas demonstrações locais. Não há pagamentos, transferências ou mercado real nesta versão.<div id="marketCountdown" style="margin-top:8px;font-weight:700;color:#f3d18c">Próxima rotação em 60 minutos.</div></div>
-  </section>
-
-  <section class="page" id="profile">
-    <div class="card profiletop"><div class="avatar" id="profileAvatar">🧑</div><div><h1 style="font-size:27px;margin:0 0 5px">Meu perfil</h1><div class="muted">Explorador iniciante · Nível 1</div><span class="admin-title">👑 ADMIN</span> <span class="beta">✦ Fundador Beta — título reservado</span></div></div>
-    <div class="sectionhead"><h2>Personalize seu boneco</h2><span>Prévia ao vivo</span></div>
-    <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.7fr);gap:20px;align-items:center">
-      <div>
-        <label for="avatarSkin">Tom de pele</label><select id="avatarSkin" class="avatar-select"><option value="#f6d2b8">Claro</option><option value="#e8b995">Claro médio</option><option value="#c9875d" selected>Médio</option><option value="#945b3d">Escuro médio</option><option value="#593522">Escuro</option></select>
-        <label for="avatarHair">Penteado</label><select id="avatarHair" class="avatar-select"><option value="short">Curto</option><option value="curly">Cacheado</option><option value="long">Comprido</option><option value="spiky">Desfiado</option><option value="none">Sem cabelo</option></select>
-        <label for="avatarHairColor">Cor do cabelo</label><select id="avatarHairColor" class="avatar-select"><option value="#211a18">Preto</option><option value="#563321">Castanho</option><option value="#b97835">Loiro</option><option value="#a83f36">Ruivo</option><option value="#d7d9df">Prateado</option><option value="#6946b8">Roxo</option><option value="#3979c9">Azul</option></select>
-        <label for="avatarClothes">Roupa</label><select id="avatarClothes" class="avatar-select"><option value="#477bd1">Camiseta azul</option><option value="#6b55b8">Moletom roxo</option><option value="#27364e">Jaqueta escura</option><option value="#329b83">Camiseta verde</option><option value="#c45c72">Camiseta rosa</option><option value="#e0a33e">Roupa espacial</option></select>
-        <label for="avatarAccessory">Acessório</label><select id="avatarAccessory" class="avatar-select"><option value="none">Nenhum</option><option value="glasses">Óculos</option><option value="sunglasses">Óculos escuros</option><option value="cap">Boné</option><option value="crown">Coroa</option><option value="headphones">Fone de ouvido</option><option value="earrings">Brincos</option><option value="scarf">Cachecol</option></select>
-        <button class="btn primary" type="button" onclick="saveAvatar()">Salvar meu boneco</button>
-        <span id="avatarSaveMessage" class="muted" style="margin-left:10px;font-size:12px" aria-live="polite"></span>
-      </div>
-      <div style="text-align:center;background:radial-gradient(circle,#354775,#17213b 70%);border-radius:18px;padding:25px">
-        <div id="avatarPreview" style="width:100%;max-width:300px;height:390px;margin:0 auto;display:grid;place-items:center"></div><b>Seu avatar</b><div class="muted" style="font-size:12px">Escolha cabelo, roupa e acessórios para montar seu personagem.</div>
-      </div>
-    </div>
-    <div class="sectionhead" style="margin-top:22px"><h2>Minha hotbar</h2><span>Itens que você comprou</span></div>
-    <div class="card" id="avatarHotbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="muted">Você ainda não tem itens. Visite o Mercado!</span></div>
-    <div class="sectionhead" style="margin-top:22px"><h2>👑 Painel ADMIN</h2><span>Ferramentas do criador</span></div>
-    <div class="card admin-panel">
-      <div class="notice admin-warning">Modo demonstração local: moedas, itens e produtos são guardados apenas neste navegador. Ainda não existe login nem permissão ADMIN protegida no servidor; por isso, qualquer visitante pode ver e usar estas ferramentas no próprio navegador.</div>
-      <div class="admin-grid">
-        <form id="adminCoinsForm" class="admin-form">
-          <h3>Adicionar moedas</h3>
-          <label for="adminCoinAmount">Quantidade de moedas</label>
-          <input class="admin-field" id="adminCoinAmount" type="number" min="1" max="100000000" step="1" value="1000" required>
-          <button class="btn primary" type="submit">Adicionar moedas</button>
-          <p class="admin-feedback" id="adminCoinMessage" aria-live="polite"></p>
-        </form>
-        <form id="adminItemForm" class="admin-form">
-          <h3>Criar item para a loja</h3>
-          <label for="adminItemName">Nome do item</label>
-          <input class="admin-field" id="adminItemName" maxlength="36" placeholder="Ex.: Espada Nebulosa" required>
-          <div class="admin-form-row">
-            <div><label for="adminItemIcon">Ícone / emoji</label><input class="admin-field" id="adminItemIcon" maxlength="8" value="🌟" required></div>
-            <div><label for="adminItemPrice">Preço em moedas</label><input class="admin-field" id="adminItemPrice" type="number" min="1" max="100000000" value="500" required></div>
-          </div>
-          <label for="adminItemDesc">Descrição</label>
-          <input class="admin-field" id="adminItemDesc" maxlength="110" placeholder="Descreva o item" required>
-          <div class="admin-form-row">
-            <div><label for="adminItemRarity">Raridade</label><select class="admin-field" id="adminItemRarity"><option>Comum</option><option>Incomum</option><option selected>Raro</option><option>Épico</option><option>Lendário</option><option>Mítico</option></select></div>
-            <div><label for="adminItemSlot">Tipo de item</label><select class="admin-field" id="adminItemSlot"><option value="item">Item / acessório</option><option value="aura">Aura nas costas</option><option value="hat">Chapéu na cabeça</option></select></div>
-          </div>
-          <label for="adminItemColor">Cor do efeito / item</label>
-          <input class="admin-field color-field" id="adminItemColor" type="color" value="#9b8cff">
-          <button class="btn primary" type="submit">Adicionar à loja</button>
-          <p class="admin-feedback" id="adminItemMessage" aria-live="polite"></p>
-        </form>
-        <form id="adminGrantItemForm" class="admin-form">
-          <h3>Dar item para meu inventário</h3>
-          <label for="adminGrantItemSelect">Escolha um item da loja</label>
-          <select class="admin-field" id="adminGrantItemSelect"></select>
-          <button class="btn primary" type="submit">Liberar item para mim</button>
-          <p class="admin-feedback" id="adminGrantMessage" aria-live="polite"></p>
-        </form>
-      </div>
-      <div class="sectionhead"><h3>Itens que adicionei à loja</h3><span>Você pode remover seus próprios itens</span></div>
-      <div id="adminCustomItemsList" class="admin-custom-list"><span class="muted">Nenhum item personalizado ainda.</span></div>
-    </div>
-    <div class="tiles" style="margin-top:16px"><div class="card tile"><div class="bigico">🏅</div><h3>Conquistas</h3><p>Seus títulos, troféus e marcos.</p></div><div class="card tile"><div class="bigico">⚙️</div><h3>Preferências</h3><p>Privacidade, temas e notificações.</p></div></div>
-    <div class="notice">O título Fundador Beta está reservado como parte do conceito do projeto. A atribuição real aos seus amigos acontecerá quando existir cadastro e sistema de perfis.</div>
-  </section>
-  <div class="footer">Órbita · Protótipo conceitual interativo · Versão 0.1 · Chat conectado ao servidor de IA quando configurado</div>
+ <div class="top"><div class="crumb">Órbita <span style="color:#5d6c8d">/</span> <b id="crumb">Início</b></div><span class="pill">✦ Assistente de IA</span></div>
+ <section class="page active" id="home">
+  <div class="hero">
+   <div class="hero-copy"><div class="eyebrow">Sua inteligência pessoal</div><h1>Ideias, respostas<br><span style="color:#a99cff">e descobertas.</span></h1><p>Converse com a Órbita, tire dúvidas, organize ideias e aprenda sobre qualquer assunto em um só lugar.</p><div class="actions"><button class="btn primary" onclick="go('chat')">Conversar com a IA ↗</button><button class="btn" onclick="go('study')">Abrir Modo Estudo</button></div></div>
+   <div class="hero-art"><span class="star" style="top:18%;left:17%">✦</span><span class="star" style="top:28%;right:17%;font-size:22px">·</span><span class="star" style="bottom:20%;left:25%;font-size:20px">✧</span><div class="ring"></div><div class="planet"></div></div>
+  </div>
+  <div class="sectionhead"><h2>O que você pode fazer</h2></div>
+  <div class="tiles"><div class="card tile"><div class="bigico">✧</div><h3>Conversar</h3><p>Faça perguntas, peça explicações, escreva e explore ideias com a IA.</p></div><div class="card tile"><div class="bigico">◎</div><h3>Aprender</h3><p>Use o Modo Estudo para aprender um assunto com explicações e exercícios.</p></div></div>
+ </section>
+ <section class="page" id="chat">
+  <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Assistente pessoal</div><h1 style="font-size:34px;margin:5px 0">O que vamos conversar?</h1></div></div>
+  <div class="card chatbox"><div class="chathead"><div class="boticon">✧</div><div><b>Órbita IA</b><div class="tiny muted">Assistente de IA</div></div><span class="pill" style="margin-left:auto">● Online</span></div>
+   <div class="messages" id="messages"><div class="msg"><small>ÓRBITA IA</small><div>Olá! 👋 Sou a Órbita, sua assistente de IA. Pode perguntar qualquer coisa, pedir ajuda ou conversar comigo. O que você gostaria de fazer?</div></div></div>
+   <form class="compose" id="chatForm"><input id="chatInput" type="text" placeholder="Escreva sua mensagem..." autocomplete="off"><button class="btn primary" id="sendChatButton" type="submit">Enviar ↑</button></form>
+  </div>
+ </section>
+ <section class="page" id="study">
+  <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Aprenda no seu ritmo</div><h1 style="font-size:34px;margin:5px 0">Modo Estudo</h1></div></div>
+  <p class="muted">Escolha um assunto. A Órbita vai preparar uma explicação simples, um exemplo e um exercício para você praticar.</p>
+  <div class="card profileedit"><label for="studyTopic">Qual assunto você quer estudar?</label><input class="field" id="studyTopic" placeholder="Ex.: matemática, história, inglês, programação..."><button class="btn primary" id="studyButton" onclick="startStudy()">Preparar minha aula ↗</button><div id="studyResult" style="white-space:pre-wrap;line-height:1.7;margin-top:18px"></div></div>
+ </section>
+ <section class="page" id="profile">
+  <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Sua conta</div><h1 style="font-size:34px;margin:5px 0">Meu perfil</h1></div></div>
+  <div class="card profilecard"><div class="profilephoto" id="profilePhoto">✦</div><div><h2 id="profileTitle" style="margin:0 0 5px">Meu perfil</h2><div class="muted">Seu espaço na Órbita</div></div></div>
+  <div class="card profileedit" style="margin-top:16px">
+   <label for="photoInput">Foto de perfil</label><input class="field" id="photoInput" type="file" accept="image/*">
+   <label for="titleInput">Seu título</label><input class="field" id="titleInput" maxlength="32" placeholder="Ex.: Explorador de ideias">
+   <button class="btn primary" onclick="saveProfile()">Salvar perfil</button><span id="profileMessage" class="muted" style="font-size:12px;margin-left:10px" aria-live="polite"></span>
+   <div class="notice">Você pode trocar sua foto e editar o título quando quiser. Não há personagens ou personalização de avatar.</div>
+  </div>
+ </section>
+ <div class="footer">Órbita IA · Seu espaço para conversar e aprender</div>
 </main>
 </div>
 <script>
-const marketCatalog=[
- {icon:"🧢",name:"Boné Galáctico",desc:"Um acessório para exploradores do espaço.",price:250,bg:"",rarity:"Raro",slot:"hat"},
- {icon:"🪽",name:"Asas Cósmicas",desc:"Um visual especial para seu personagem.",price:600,bg:"radial-gradient(circle,#d5a6ff,#654c9c 55%,#202b50)",rarity:"Épico",slot:"item"},
- {icon:"🎒",name:"Mochila Exploradora",desc:"Leve seus equipamentos para qualquer missão.",price:400,bg:"radial-gradient(circle,#9ce8e4,#397c8c 55%,#202b50)",rarity:"Incomum",slot:"item"},
- {icon:"🏆",name:"Troféu de Conhecimento",desc:"Um símbolo de suas conquistas de estudo.",price:800,bg:"radial-gradient(circle,#f3d18c,#9c7447 55%,#202b50)",rarity:"Épico",slot:"item"},
- {icon:"🚀",name:"Mini Foguete",desc:"Um companheiro para suas viagens espaciais.",price:350,bg:"radial-gradient(circle,#a6c9ff,#4565a2 55%,#202b50)",rarity:"Raro",slot:"item"},
- {icon:"🌙",name:"Capa Lunar",desc:"Uma capa inspirada nos mistérios da Lua.",price:500,bg:"radial-gradient(circle,#c5d0e8,#596985 55%,#202b50)",rarity:"Raro",slot:"item"},
- {icon:"🪐",name:"Pingente Saturno",desc:"Um detalhe cósmico para seu avatar.",price:300,bg:"radial-gradient(circle,#f2c78d,#9c7047 55%,#202b50)",rarity:"Comum",slot:"item"},
- {icon:"🔭",name:"Óculos Astrônomo",desc:"Enxergue novas possibilidades de exploração.",price:450,bg:"radial-gradient(circle,#a3e2d5,#397c75 55%,#202b50)",rarity:"Incomum",slot:"item"},
- {icon:"💎",name:"Cristal Estelar",desc:"Um cristal raro encontrado no universo Órbita.",price:700,bg:"radial-gradient(circle,#d5a6ff,#654c9c 55%,#202b50)",rarity:"Lendário",slot:"item"},
- {icon:"🛡️",name:"Escudo Nebuloso",desc:"Um visual de proteção para grandes missões.",price:550,bg:"radial-gradient(circle,#9ce8e4,#397c8c 55%,#202b50)",rarity:"Raro",slot:"item"},
- {icon:"🐱",name:"Mascote Lunar",desc:"Um pequeno amigo para acompanhar seus estudos.",price:900,bg:"radial-gradient(circle,#e8c6ff,#76569c 55%,#202b50)",rarity:"Lendário",slot:"item"},
- {icon:"✨",name:"Aura Estelar",desc:"Um brilho especial para seu personagem.",price:1000,bg:"radial-gradient(circle,#f3d18c,#9c7447 55%,#202b50)",rarity:"Lendário",slot:"aura",auraStyle:"star"},
- {icon:"🔥",name:"Aura de Fogo",desc:"Chamas cósmicas que envolvem suas costas.",price:1200,bg:"radial-gradient(circle,#ff9b45,#9e342d 55%,#202b50)",rarity:"Épico",slot:"aura",auraStyle:"fire"},
- {icon:"🕳️",name:"Aura Buraco Negro",desc:"Um vórtice gravitacional atrás do seu avatar.",price:1500,bg:"radial-gradient(circle,#9c83ff,#34245f 55%,#101426)",rarity:"Mítico",slot:"aura",auraStyle:"blackhole"},
- {icon:"🦠",name:"Aura Vírus",desc:"Uma energia biológica cheia de partículas.",price:1100,bg:"radial-gradient(circle,#a4ef8c,#397a4d 55%,#202b50)",rarity:"Épico",slot:"aura",auraStyle:"virus"},
- {icon:"⚔️",name:"Espada Antivírus",desc:"Uma lâmina épica de energia verde que combate os vírus.",price:1000,bg:"radial-gradient(circle,#39ff42,#123d1b 58%,#101426)",rarity:"Épico",slot:"weapon",grip:"one",weaponStyle:"antivirus"}
-];
-function getCustomCatalog(){
- try{const items=JSON.parse(localStorage.getItem('orbitaCustomCatalog')||'[]');return Array.isArray(items)?items:[];}catch(e){return [];}
-}
-function allMarketCatalog(){return [...marketCatalog,...getCustomCatalog()];}
-function rarityClass(rarity){return ({'Comum':'comum','Incomum':'incomum','Raro':'raro','Épico':'epico','Lendário':'lendario','Mítico':'mitico'})[rarity]||'comum';}
-function rarityBadge(rarity){const value=rarity||'Comum';return '<span class="rarity-pill rarity-'+rarityClass(value)+'">'+escapeHtml(value)+'</span>';}
-function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-function marketHourSelection(){
- const hour=Math.floor(Date.now()/3600000), pool=[...marketCatalog], selected=[];
- let seed=(hour+1)*9301+49297;
- const rand=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
- while(selected.length<4&&pool.length){selected.push(pool.splice(Math.floor(rand()*pool.length),1)[0]);}
- return [...selected,...getCustomCatalog()];
-}
-function renderMarket(){
- const container=document.getElementById('marketItems');if(!container)return;
- const items=marketHourSelection(), owned=getInventory();
- const label=document.getElementById('marketRefreshLabel');
- if(label)label.textContent='4 ofertas rotativas + '+getCustomCatalog().length+' criados';
- container.innerHTML=items.map((item,index)=>{
-  const bought=owned.some(x=>x.name===item.name);
-  const bg=item.slot==='aura'&&item.auraColor?'radial-gradient(circle,'+item.auraColor+',#202b50 70%)':(item.bg||'');
-  return '<div class="card item"><div class="itemvisual" style="'+(bg?'background:'+bg:'')+'">'+escapeHtml(item.icon)+'</div><h3>'+escapeHtml(item.name)+'</h3><p>'+escapeHtml(item.desc)+'</p><div class="market-rarity">'+rarityBadge(item.rarity)+'</div><span class="price">'+Number(item.price).toLocaleString('pt-BR')+' ◈</span><button class="btn" style="float:right" data-market-index="'+index+'" '+(bought?'disabled':'')+'>'+(bought?'Adquirido ✓':'Adquirir')+'</button></div>';
- }).join('');
- container.querySelectorAll('[data-market-index]').forEach(button=>button.addEventListener('click',()=>{
-  const item=items[Number(button.dataset.marketIndex)];if(item)buy(button,item);
- }));
- updateMarketCountdown();
-}
-function updateMarketCountdown(){
- const el=document.getElementById('marketCountdown');
- if(!el)return;
- const remaining=3600000-(Date.now()%3600000);
- const minutes=Math.ceil(remaining/60000);
- el.textContent='Próxima rotação em '+minutes+' '+(minutes===1?'minuto':'minutos')+'.';
-}
-let marketCurrentHour=Math.floor(Date.now()/3600000);
-renderMarket();
-updateMarketCountdown();
-setInterval(()=>{
- const hour=Math.floor(Date.now()/3600000);
- if(hour!==marketCurrentHour){marketCurrentHour=hour;renderMarket();}
- updateMarketCountdown();
-},15000);
-function avatarSvg(){
- const skin=document.getElementById('avatarSkin')?.value||'#c9875d';
- const hair=document.getElementById('avatarHair')?.value||'short';
- const hairColor=document.getElementById('avatarHairColor')?.value||'#211a18';
- const clothes=document.getElementById('avatarClothes')?.value||'#477bd1';
- const accessory=document.getElementById('avatarAccessory')?.value||'none';
- const equipped=getEquipped();
- const hatItem=equipped.find(item=>item.slot==='hat'||item.name==='Boné Galáctico');
- const hasGalacticCap=Boolean(hatItem);
- const capColor=hatItem&&/^#[0-9a-fA-F]{6}$/.test(hatItem.auraColor||'')?hatItem.auraColor:'#438de8';
- let hairShape='';
- if(hair==='short') hairShape='<path d="M67 94 Q58 38 119 34 Q181 37 173 100 L161 83 Q151 66 132 68 Q99 73 78 94Z" fill="'+hairColor+'"/>';
- if(hair==='curly') hairShape='<path d="M68 98 Q52 76 65 61 Q59 40 83 42 Q91 20 112 36 Q133 17 147 40 Q173 31 177 59 Q190 77 171 99 L158 78 Q143 65 126 69 Q96 69 80 94Z" fill="'+hairColor+'"/>';
- if(hair==='long') hairShape='<path d="M65 100 Q54 38 117 34 Q180 36 175 102 L178 171 Q160 181 153 151 L151 84 Q117 67 82 88 L79 165 Q61 173 57 151Z" fill="'+hairColor+'"/>';
- if(hair==='spiky') hairShape='<path d="M69 95 L58 62 L83 72 L80 40 L106 63 L118 30 L136 62 L161 42 L157 73 L181 61 L168 101 L154 82 Q113 61 82 96Z" fill="'+hairColor+'"/>';
- let extra='';
- if(accessory==='glasses') extra='<g fill="none" stroke="#20283b" stroke-width="5"><rect x="77" y="94" width="37" height="25" rx="9"/><rect x="124" y="94" width="37" height="25" rx="9"/><path d="M114 105h10"/></g>';
- if(accessory==='sunglasses') extra='<g fill="#20283b" stroke="#111827" stroke-width="4"><rect x="77" y="94" width="37" height="25" rx="9"/><rect x="124" y="94" width="37" height="25" rx="9"/><path d="M114 105h10" stroke="#111827"/></g>';
- if(accessory==='cap') extra='<path d="M66 79 Q73 38 120 38 Q165 38 174 79 L163 87 Q117 72 76 91Z" fill="#e05b63"/><path d="M118 80 Q161 76 190 93 Q158 103 119 91Z" fill="#bd424e"/>';
- if(accessory==='crown') extra='<path d="M76 60 L68 27 L96 45 L119 13 L143 45 L171 27 L163 63Z" fill="#f4c64e" stroke="#a97824" stroke-width="4"/><path d="M78 60h84v12H78Z" fill="#f4c64e"/>';
- if(accessory==='headphones') extra='<g fill="none" stroke="#343c59" stroke-width="10"><path d="M64 103V86 Q64 35 120 35 Q176 35 176 86V103"/><rect x="56" y="94" width="18" height="38" rx="8" fill="#7e72d8" stroke="none"/><rect x="166" y="94" width="18" height="38" rx="8" fill="#7e72d8" stroke="none"/></g>';
- if(accessory==='earrings') extra='<g fill="#f4c64e"><circle cx="67" cy="128" r="6"/><circle cx="173" cy="128" r="6"/></g>';
- if(accessory==='scarf') extra='<path d="M78 174 Q119 191 162 174 L174 204 Q122 223 66 202Z" fill="#e05b63"/>';
- const auraLayer=equipped.filter(item=>item.slot==='aura'||item.name.startsWith("Aura ")).map(item=>{
- const style=item.auraStyle||(item.name==="Aura de Fogo"?"fire":item.name==="Aura Buraco Negro"?"blackhole":item.name==="Aura Vírus"?"virus":"star");
- if(style==="fire")return '<g stroke-linecap="round"><path d="M75 215 Q38 175 62 143 Q35 108 69 77 Q69 115 91 125 Q80 91 111 57 Q105 112 126 128 Q149 96 143 68 Q181 104 157 145 Q194 180 163 215Z" fill="#ff642e" opacity=".8" stroke="#ffb34d" stroke-width="5"/><path d="M89 205 Q65 170 91 145 Q94 175 116 181 Q139 153 137 128 Q167 168 143 205Z" fill="#ffd35c" opacity=".9" stroke="none"/></g>';
- if(style==="blackhole")return '<g><ellipse cx="120" cy="142" rx="77" ry="93" fill="#6b42c8" opacity=".16"/><ellipse cx="120" cy="142" rx="59" ry="76" fill="none" stroke="#a98aff" stroke-width="9" opacity=".8"/><ellipse cx="120" cy="142" rx="43" ry="60" fill="#090b19" stroke="#e1a9ff" stroke-width="4"/><path d="M78 130 Q120 75 162 130 Q120 190 78 130Z" fill="none" stroke="#7edcff" stroke-width="4" opacity=".9"/></g>';
- if(style==="virus")return '<g fill="#83df70" stroke="#c7ff9b" stroke-width="4"><circle cx="120" cy="140" r="48" opacity=".45"/><circle cx="63" cy="105" r="13"/><circle cx="176" cy="108" r="15"/><circle cx="67" cy="180" r="12"/><circle cx="174" cy="183" r="13"/><path d="M120 71v-20 M120 209v20 M51 140H31 M189 140h20 M79 99 65 84 M161 99l15-15 M80 181l-15 15 M160 181l15 15" fill="none" stroke-width="7" stroke-linecap="round"/></g>';
- const color=/^#[0-9a-fA-F]{6}$/.test(item.auraColor||'')?item.auraColor:'#ffe08a';
- return '<g fill="none" stroke-linecap="round"><path d="M83 190 Q28 159 47 105 Q55 82 78 75 M157 190 Q212 159 193 105 Q185 82 162 75" stroke="'+color+'" stroke-width="14" opacity=".28"/><path d="M83 190 Q28 159 47 105 Q55 82 78 75 M157 190 Q212 159 193 105 Q185 82 162 75" stroke="'+color+'" stroke-width="4"/><circle cx="47" cy="105" r="5" fill="'+color+'" stroke="none"/><circle cx="193" cy="105" r="5" fill="'+color+'" stroke="none"/></g>';
- }).join("");
- const hasAntivirusSword=equipped.some(item=>item.slot==='weapon'&&item.weaponStyle==='antivirus');
- const swordLayer=hasAntivirusSword?'<g stroke-linejoin="round" stroke-linecap="round" filter="url(#swordGlow)"><path d="M181 201 L202 222" stroke="#202633" stroke-width="15"/><path d="M174 194 L195 215" stroke="#b7c3d0" stroke-width="5"/><path d="M177 197 L199 219" stroke="#303b4a" stroke-width="7"/><path d="M167 185 L187 205" stroke="#161d28" stroke-width="12"/><path d="M162 180 L184 202" stroke="#d9e2eb" stroke-width="4"/><path d="M173 190 L211 228" stroke="#aeb9c6" stroke-width="5"/><path d="M166 181 L144 137 L155 81 L187 43 L190 100 L181 151Z" fill="#101722" stroke="#38ff43" stroke-width="5"/><path d="M172 166 L151 135 L161 88 L182 61 L184 104 L178 148Z" fill="#dce5ec" stroke="#f4fbff" stroke-width="2"/><path d="M176 156 L160 132 L168 94 L181 76 L181 111Z" fill="#151d29"/><path d="M173 142 L165 130 L171 103 L179 91 L178 119Z" fill="#36ff43"/><path d="M166 125 L178 113 L188 125 L176 138Z" fill="#101722" stroke="#baffad" stroke-width="3"/><path d="M170 125 L181 125 M176 119 L176 132" stroke="#42ff3c" stroke-width="3"/><path d="M158 91 L149 80 M185 58 L197 45 M188 78 L202 71" stroke="#45ff48" stroke-width="3"/></g>':'';
- const itemCap=hasGalacticCap?'<g><path d="M67 84 Q71 39 120 37 Q168 39 174 84 L160 91 Q119 77 79 93Z" fill="'+capColor+'" stroke="#2454a0" stroke-width="3"/><path d="M116 79 Q160 73 190 94 Q157 107 116 92Z" fill="'+capColor+'" stroke="#2454a0" stroke-width="3"/><path d="M93 48 Q120 34 148 48" fill="none" stroke="#b7dcff" stroke-width="4" stroke-linecap="round"/></g>':'';
- const gloveItem=equipped.find(item=>item.slot==='glove'||item.name==='Manoplas do Vórtice');
- const gloveColor=gloveItem&&/^#[0-9a-fA-F]{6}$/.test(gloveItem.auraColor||'')?gloveItem.auraColor:'#742dff';
- const gloveLayer=gloveItem?'<g filter="url(#swordGlow)" stroke-linejoin="round"><path d="M17 210 L5 190 Q0 176 12 165 L28 151 Q39 144 47 157 L53 169 L54 146 Q60 133 71 145 L75 172 L82 157 Q94 151 99 166 L94 198 Q84 225 57 233 L31 229Z" fill="#17142d" stroke="'+gloveColor+'" stroke-width="6"/><path d="M223 210 L235 190 Q240 176 228 165 L212 151 Q201 144 193 157 L187 169 L186 146 Q180 133 169 145 L165 172 L158 157 Q146 151 141 166 L146 198 Q156 225 183 233 L209 229Z" fill="#17142d" stroke="'+gloveColor+'" stroke-width="6"/><ellipse cx="54" cy="190" rx="27" ry="22" fill="#090817" stroke="'+gloveColor+'" stroke-width="6"/><ellipse cx="186" cy="190" rx="27" ry="22" fill="#090817" stroke="'+gloveColor+'" stroke-width="6"/><ellipse cx="54" cy="190" rx="17" ry="13" fill="none" stroke="#d6b4ff" stroke-width="4"/><ellipse cx="186" cy="190" rx="17" ry="13" fill="none" stroke="#d6b4ff" stroke-width="4"/><path d="M39 190 Q54 169 69 190 Q54 211 39 190Z M171 190 Q186 169 201 190 Q186 211 171 190Z" fill="'+gloveColor+'"/><path d="M9 178 L-1 169 M92 163 L103 153 M231 178 L241 169 M148 163 L137 153" stroke="#d6b4ff" stroke-width="5" stroke-linecap="round"/></g>':'';
- return '<svg viewBox="0 0 240 410" width="100%" height="100%" role="img" aria-label="Avatar personalizado com calça e tênis" xmlns="http://www.w3.org/2000/svg"><defs><filter id="swordGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cx="120" cy="394" rx="87" ry="10" fill="#10182b" opacity=".4"/>'+auraLayer+'<ellipse cx="120" cy="111" rx="77" ry="79" fill="none" stroke="#ffd36a" stroke-width="5" opacity=".95" filter="url(#swordGlow)"/><ellipse cx="120" cy="111" rx="70" ry="72" fill="none" stroke="#fff0a8" stroke-width="2" opacity=".8"/><g stroke="#151d31" stroke-width="4" stroke-linejoin="round"><path d="M82 265 L119 265 L113 365 L67 365Z" fill="#171d31"/><path d="M121 265 L158 265 L174 365 L128 365Z" fill="#171d31"/><path d="M82 313 L115 321 L112 336 L77 328Z" fill="#202941" stroke="none"/><path d="M126 321 L164 313 L168 329 L130 337Z" fill="#202941" stroke="none"/></g><g stroke="#d7e1ef" stroke-width="3" stroke-linejoin="round"><path d="M67 356 L112 356 L116 378 Q116 390 101 391 L54 391 Q43 388 51 374Z" fill="#f1f4fb"/><path d="M128 356 L173 356 L189 374 Q197 388 184 391 L137 391 Q123 390 124 378Z" fill="#f1f4fb"/><path d="M51 378 Q80 384 115 378 M125 378 Q157 384 189 378" fill="none" stroke="#9aa9c3" stroke-width="3"/></g><path d="M35 188 Q42 174 83 177 L157 177 Q198 174 205 188 L224 267 Q225 278 212 282 L28 282 Q15 278 16 267Z" fill="'+clothes+'" stroke="#263d77" stroke-width="4"/><path d="M35 188 Q16 188 11 214 L22 250 Q27 259 40 253 L59 214Z" fill="'+clothes+'" stroke="#263d77" stroke-width="4"/><path d="M205 188 Q224 188 229 214 L218 250 Q213 259 200 253 L181 214Z" fill="'+clothes+'" stroke="#263d77" stroke-width="4"/><path d="M94 163h52v32q-26 22-52 0Z" fill="'+skin+'"/><path d="M72 103 Q70 66 120 64 Q170 66 168 103 L162 140 Q154 173 120 178 Q86 173 78 140Z" fill="'+skin+'"/><path d="M72 111 Q54 105 62 132 Q67 145 80 140 M168 111 Q186 105 178 132 Q173 145 160 140" fill="'+skin+'"/>'+hairShape+itemCap+'<ellipse cx="101" cy="117" rx="5" ry="7" fill="#29212a"/><ellipse cx="139" cy="117" rx="5" ry="7" fill="#29212a"/><path d="M109 143 Q120 153 131 143" fill="none" stroke="#8b4544" stroke-width="4" stroke-linecap="round"/><path d="M89 101 Q101 94 111 101 M129 101 Q139 94 151 101" fill="none" stroke="'+hairColor+'" stroke-width="4" stroke-linecap="round"/>'+extra+gloveLayer+swordLayer+equipped.filter(item=>item.slot!=='aura'&&item.slot!=='hat'&&item.slot!=='weapon'&&item.slot!=='glove'&&item.name!=='Aura Estelar'&&item.name!=='Boné Galáctico').map(item=>'<g><circle cx="190" cy="'+(42+equipped.indexOf(item)*48)+'" r="23" fill="#26385f" stroke="#f3d18c" stroke-width="3"/><text x="190" y="'+(51+equipped.indexOf(item)*48)+'" text-anchor="middle" font-size="24">'+item.icon+'</text></g>').join('')+'</svg>';
-}
-function updateAvatarPreview(){
- const svg=avatarSvg();
- const preview=document.getElementById('avatarPreview');
- if(preview)preview.innerHTML=svg;
- const p=document.getElementById('profileAvatar');if(p)p.innerHTML=svg;
- const side=document.querySelector('.sidebottom .avatar');if(side)side.innerHTML=svg;
-}
-function saveAvatar(){
- const data={skin:document.getElementById('avatarSkin').value,hair:document.getElementById('avatarHair').value,hairColor:document.getElementById('avatarHairColor').value,clothes:document.getElementById('avatarClothes').value,accessory:document.getElementById('avatarAccessory').value};
- try{localStorage.setItem('orbitaAvatar',JSON.stringify(data));}catch(e){}
- updateAvatarPreview();
- const msg=document.getElementById('avatarSaveMessage');if(msg)msg.textContent='Avatar salvo neste navegador!';
-}
-function loadAvatar(){
- try{
-  const data=JSON.parse(localStorage.getItem('orbitaAvatar')||'null');
-  if(data){
-   const mapping={skin:'avatarSkin',hair:'avatarHair',hairColor:'avatarHairColor',clothes:'avatarClothes',accessory:'avatarAccessory'};
-   for(const [key,id] of Object.entries(mapping)){const el=document.getElementById(id);if(el&&data[key]!==undefined)el.value=data[key];}
-  }
- }catch(e){}
- updateAvatarPreview();
-}
-['avatarSkin','avatarHair','avatarHairColor','avatarClothes','avatarAccessory'].forEach(id=>document.getElementById(id)?.addEventListener('change',updateAvatarPreview));
-loadAvatar();
-renderHotbar();
-const labels={home:"Início",chat:"Assistente IA",study:"Modo Estudo",community:"Comunidades",market:"Mercado",profile:"Meu perfil"};
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id];window.scrollTo({top:0,behavior:'smooth'});}
+const labels={home:'Início',chat:'Conversar com IA',study:'Modo Estudo',profile:'Meu perfil'};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||'Início';window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-
-const form=document.getElementById('chatForm');
-const input=document.getElementById('chatInput');
-const messages=document.getElementById('messages');
-const chatHistory=[];
-
-async function sendChat(e){
-  if(e) e.preventDefault();
-  const v = input.value.trim();
-  if(!v || form.dataset.busy === 'true') return false;
-
-  const nextHistory = [...chatHistory, {role:'user', content:v}];
-  addMsg(v, 'user');
-  input.value = '';
-  form.dataset.busy = 'true';
-
-  const sendButton = document.getElementById('sendChatButton');
-  sendButton.disabled = true;
-  sendButton.textContent = 'Pensando…';
-  const loading = addMsg('Estou pensando na melhor forma de te responder…', 'bot');
-
-  try {
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({messages: nextHistory.slice(-12)})
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || 'Não foi possível falar com o servidor.');
-    if (!data.reply) throw new Error('A IA não retornou uma resposta. Tente novamente.');
-    loading.lastElementChild.textContent = data.reply;
-    chatHistory.push({role:'user', content:v}, {role:'assistant', content:data.reply});
-  } catch (err) {
-    loading.lastElementChild.textContent = 'Não consegui obter uma resposta da IA agora. ' + (err.message || 'Verifique se o servidor do Órbita está iniciado e configurado.');
-    console.error('Falha no chat Órbita:', err);
-  } finally {
-    form.dataset.busy = 'false';
-    sendButton.disabled = false;
-    sendButton.textContent = 'Enviar ↑';
-    input.focus();
-  }
-  return false;
-}
-form.addEventListener('submit', sendChat);
-input.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    form.requestSubmit();
-  }
-});
-
-function addMsg(t,who){
-  const d=document.createElement('div');
-  d.className='msg'+(who==='user'?' user':'');
-  const s=document.createElement('small');
-  s.textContent=who==='user'?'VOCÊ':'ÓRBITA IA';
-  const content=document.createElement('div');
-  content.textContent=t;
-  d.append(s,content);
-  messages.append(d);
-  d.scrollIntoView({block:'nearest',behavior:'smooth'});
-  return d;
-}
-let selectedStudySubject = null;
-function subject(name,emoji,desc){
-  selectedStudySubject={name,emoji,desc};
-  const el=document.getElementById('subjectDetail');
-  el.style.display='block';
-  document.getElementById('subjectText').innerHTML='<div class="eyebrow">Universo selecionado</div><h2>'+emoji+' '+name+'</h2><p class="muted">'+desc+'</p><p>Sua missão terá uma explicação, um exemplo e um exercício para praticar.</p>';
-  document.getElementById('studyLesson').style.display='none';
-  document.getElementById('studyLesson').textContent='';
-  document.getElementById('startStudyButton').disabled=false;
-  document.getElementById('startStudyButton').textContent='Começar missão ↗';
-  el.scrollIntoView({behavior:'smooth',block:'center'});
-}
-async function startStudyMission(){
-  if(!selectedStudySubject) return;
-  const button=document.getElementById('startStudyButton');
-  const lesson=document.getElementById('studyLesson');
-  button.disabled=true;
-  button.textContent='Preparando sua aula…';
-  lesson.style.display='block';
-  lesson.textContent='A Órbita está preparando uma missão de aprendizagem para você…';
-  try{
-    const prompt='Atue como professora do Modo Estudo da Órbita. Crie uma primeira missão para um estudante iniciante sobre '+selectedStudySubject.name+'. Contexto: '+selectedStudySubject.desc+'. Responda em português brasileiro, com linguagem simples. Organize em: 1) objetivo da missão; 2) explicação curta e clara; 3) um exemplo; 4) um exercício para o estudante responder; 5) peça para ele enviar a resposta para receber correção. Não dê a resposta do exercício.';
-    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:prompt}]})});
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok) throw new Error(data.error||'Não foi possível iniciar a missão.');
-    if(!data.reply) throw new Error('A IA não retornou a aula. Tente novamente.');
-    lesson.textContent=data.reply;
-  }catch(err){
-    lesson.textContent='Não consegui iniciar a missão. '+(err.message||'Verifique sua conexão e tente novamente.');
-  }finally{
-    button.disabled=false;
-    button.textContent='Gerar outra missão ↻';
-  }
-}
-function join(b){b.textContent='Solicitação enviada';b.disabled=true;b.style.opacity='.65'}
-function getInventory(){
- try{
-  const raw=JSON.parse(localStorage.getItem('orbitaInventory')||'[]');
-  const catalog=allMarketCatalog();
-  return (Array.isArray(raw)?raw:[]).map(item=>({...((catalog.find(x=>x.name===item.name))||{}),...item,rarity:item.rarity||catalog.find(x=>x.name===item.name)?.rarity||'Comum',slot:item.slot||catalog.find(x=>x.name===item.name)?.slot||'item'}));
- }catch(e){return []}
-}
-function getEquipped(){
- try{
-  const raw=JSON.parse(localStorage.getItem('orbitaEquipped')||'[]'), values=Array.isArray(raw)?raw:(raw?[raw]:[]);
-  const catalog=allMarketCatalog();
-  return values.map(item=>({...((catalog.find(x=>x.name===item.name))||{}),...item,rarity:item.rarity||catalog.find(x=>x.name===item.name)?.rarity||'Comum',slot:item.slot||catalog.find(x=>x.name===item.name)?.slot||'item'}));
- }catch(e){return []}
-}
-function renderHotbar(){
- const el=document.getElementById('avatarHotbar');if(!el)return;
- const items=getInventory(), equipped=getEquipped();
- el.innerHTML=items.length?items.map((item,i)=>{
-  const active=equipped.some(x=>x.name===item.name);
-  return '<button class="btn '+(active?'primary':'')+'" type="button" onclick="equipItem('+i+')" title="'+(active?'Remover do boneco':'Equipar no boneco')+'">'+escapeHtml(item.icon)+' '+escapeHtml(item.name)+(active?' · Equipado':' · Equipar')+'<span class="hotbar-rarity">'+escapeHtml(item.rarity||'Comum')+'</span></button>';
- }).join(''):'<span class="muted">Você ainda não tem itens. Visite o Mercado!</span>';
-}
-function equipItem(index){
- const items=getInventory();if(!items[index])return;
- const equipped=getEquipped(), item=items[index], exists=equipped.some(x=>x.name===item.name);
- const next=exists?equipped.filter(x=>x.name!==item.name):[...equipped,item];
- localStorage.setItem('orbitaEquipped',JSON.stringify(next));
- renderHotbar();updateAvatarPreview();
-}
-function readStoredCoins(){
- const value=Number(localStorage.getItem('orbitaCoins'));
- return Number.isSafeInteger(value)&&value>=0?value:1250;
-}
-let coins=readStoredCoins();
-function updateCoinUI(){
- document.querySelectorAll('.coin').forEach(el=>el.textContent='◈ '+coins.toLocaleString('pt-BR')+' moedas');
-}
-function saveCoins(){localStorage.setItem('orbitaCoins',String(coins));updateCoinUI();}
-function buy(button,item){
- const price=Number(item.price);
- if(!Number.isFinite(price)||price<1)return;
- if(coins<price){alert('Moedas demonstrativas insuficientes.');return;}
- coins-=price;saveCoins();
- const items=getInventory();
- if(!items.some(x=>x.name===item.name)){
-  items.push({...item});localStorage.setItem('orbitaInventory',JSON.stringify(items));
- }
- button.textContent='Adquirido ✓';button.disabled=true;renderHotbar();
-}
-function saveCustomCatalog(items){localStorage.setItem('orbitaCustomCatalog',JSON.stringify(items));}
-function refreshAdminItemSelect(){
- const select=document.getElementById('adminGrantItemSelect');if(!select)return;
- const items=allMarketCatalog();
- select.innerHTML=items.map((item,index)=>'<option value="'+index+'">'+escapeHtml(item.icon)+' '+escapeHtml(item.name)+' · '+escapeHtml(item.rarity||'Comum')+'</option>').join('');
-}
-function renderAdminCustomItems(){
- const el=document.getElementById('adminCustomItemsList');if(!el)return;
- const items=getCustomCatalog();
- el.innerHTML=items.length?items.map(item=>'<div class="admin-custom-row"><div><strong>'+escapeHtml(item.icon)+' '+escapeHtml(item.name)+'</strong><small>'+escapeHtml(item.rarity)+' · '+Number(item.price).toLocaleString('pt-BR')+' moedas · '+(item.slot==='aura'?'Aura':item.slot==='hat'?'Chapéu':'Item')+'</small></div><button class="btn" type="button" data-remove-custom="'+escapeHtml(item.id)+'">Remover</button></div>').join(''):'<span class="muted">Nenhum item personalizado ainda.</span>';
- el.querySelectorAll('[data-remove-custom]').forEach(button=>button.addEventListener('click',()=>{
-  const next=getCustomCatalog().filter(item=>item.id!==button.dataset.removeCustom);
-  saveCustomCatalog(next);renderAdminCustomItems();refreshAdminItemSelect();renderMarket();
- }));
-}
-function setupAdminPanel(){
- const coinForm=document.getElementById('adminCoinsForm');
- coinForm?.addEventListener('submit',event=>{
-  event.preventDefault();
-  const amount=Number(document.getElementById('adminCoinAmount').value);
-  const message=document.getElementById('adminCoinMessage');
-  if(!Number.isSafeInteger(amount)||amount<1||amount>100000000){message.textContent='Digite uma quantidade válida.';return;}
-  coins+=amount;saveCoins();message.textContent='+'+amount.toLocaleString('pt-BR')+' moedas adicionadas ao seu saldo local.';
-  coinForm.reset();document.getElementById('adminCoinAmount').value='1000';
- });
- const itemForm=document.getElementById('adminItemForm');
- itemForm?.addEventListener('submit',event=>{
-  event.preventDefault();
-  const name=document.getElementById('adminItemName').value.trim();
-  const icon=document.getElementById('adminItemIcon').value.trim();
-  const desc=document.getElementById('adminItemDesc').value.trim();
-  const price=Number(document.getElementById('adminItemPrice').value);
-  const rarity=document.getElementById('adminItemRarity').value;
-  const slot=document.getElementById('adminItemSlot').value;
-  const color=document.getElementById('adminItemColor').value;
-  const message=document.getElementById('adminItemMessage');
-  if(!name||!icon||!desc||!Number.isSafeInteger(price)||price<1||price>100000000){message.textContent='Preencha os campos com valores válidos.';return;}
-  if(allMarketCatalog().some(item=>item.name.toLowerCase()===name.toLowerCase())){message.textContent='Já existe um item com esse nome.';return;}
-  const item={id:'custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,icon,desc,price,rarity,slot,auraColor:color,auraStyle:slot==='aura'?'custom':undefined,bg:slot==='aura'?'radial-gradient(circle,'+color+',#202b50 70%)':''};
-  const items=getCustomCatalog();items.push(item);saveCustomCatalog(items);
-  const inventory=getInventory();
-  if(!inventory.some(x=>x.name===item.name)){
-   inventory.push({...item});localStorage.setItem('orbitaInventory',JSON.stringify(inventory));
-  }
-  itemForm.reset();document.getElementById('adminItemIcon').value='🌟';document.getElementById('adminItemPrice').value='500';document.getElementById('adminItemColor').value='#9b8cff';
-  message.textContent='Item criado! Já foi adicionado à sua hotbar e também aparece na loja.';
-  renderHotbar();updateAvatarPreview();renderAdminCustomItems();refreshAdminItemSelect();renderMarket();
- });
- const grantForm=document.getElementById('adminGrantItemForm');
- grantForm?.addEventListener('submit',event=>{
-  event.preventDefault();
-  const item=allMarketCatalog()[Number(document.getElementById('adminGrantItemSelect').value)];
-  const message=document.getElementById('adminGrantMessage');
-  if(!item){message.textContent='Escolha um item válido.';return;}
-  const inventory=getInventory();
-  if(inventory.some(x=>x.name===item.name)){message.textContent='Você já tem esse item no inventário.';return;}
-  inventory.push({...item});localStorage.setItem('orbitaInventory',JSON.stringify(inventory));
-  renderHotbar();message.textContent=item.name+' foi liberado para seu inventário.';
- });
- renderAdminCustomItems();refreshAdminItemSelect();updateCoinUI();
-}
-setupAdminPanel();
+const form=document.getElementById('chatForm'),input=document.getElementById('chatInput'),messages=document.getElementById('messages'),chatHistory=[];
+function addMsg(t,who){const d=document.createElement('div');d.className='msg'+(who==='user'?' user':'');const s=document.createElement('small');s.textContent=who==='user'?'VOCÊ':'ÓRBITA IA';const c=document.createElement('div');c.textContent=t;d.append(s,c);messages.append(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});return d;}
+async function askAI(prompt,history){const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Não foi possível falar com o servidor.');if(!data.reply)throw new Error('A IA não retornou uma resposta. Tente novamente.');return data.reply;}
+async function sendChat(e){if(e)e.preventDefault();const value=input.value.trim();if(!value||form.dataset.busy==='true')return;const next=[...chatHistory,{role:'user',content:value}];addMsg(value,'user');input.value='';form.dataset.busy='true';const button=document.getElementById('sendChatButton');button.disabled=true;button.textContent='Pensando…';const loading=addMsg('Estou pensando na melhor forma de te responder…','bot');try{const reply=await askAI(value,next.slice(-12));loading.lastElementChild.textContent=reply;chatHistory.push({role:'user',content:value},{role:'assistant',content:reply});}catch(err){loading.lastElementChild.textContent='Não consegui obter uma resposta agora. '+(err.message||'Verifique sua conexão.');console.error(err);}finally{form.dataset.busy='false';button.disabled=false;button.textContent='Enviar ↑';input.focus();}}
+form.addEventListener('submit',sendChat);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+async function startStudy(){const topic=document.getElementById('studyTopic').value.trim();const result=document.getElementById('studyResult');const button=document.getElementById('studyButton');if(!topic){result.textContent='Digite um assunto para começar.';return;}button.disabled=true;button.textContent='Preparando aula…';result.textContent='A Órbita está preparando sua aula…';const prompt='Atue como professora particular. Prepare uma aula inicial sobre '+topic+'. Responda em português brasileiro e linguagem simples. Organize em: 1) objetivo; 2) explicação clara; 3) exemplo; 4) um exercício para o estudante responder. Não dê a resposta do exercício.';try{result.textContent=await askAI(prompt,[{role:'user',content:prompt}]);}catch(err){result.textContent='Não consegui preparar a aula. '+(err.message||'Verifique sua conexão.');}finally{button.disabled=false;button.textContent='Preparar outra aula ↻';}}
+let pendingPhoto=null;
+function applyProfile(){let title=localStorage.getItem('orbitaProfileTitle')||'Meu perfil';let photo=localStorage.getItem('orbitaProfilePhoto')||'';document.getElementById('titleInput').value=title;document.getElementById('profileTitle').textContent=title;document.getElementById('sideTitle').textContent=title;const photoMarkup=photo?'<img src="'+photo+'" alt="Foto de perfil">':'✦';document.getElementById('profilePhoto').innerHTML=photoMarkup;document.getElementById('sidePhoto').innerHTML=photoMarkup;}
+document.getElementById('photoInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){document.getElementById('profileMessage').textContent='Escolha um arquivo de imagem.';return;}if(file.size>2*1024*1024){document.getElementById('profileMessage').textContent='A imagem deve ter no máximo 2 MB.';e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{pendingPhoto=String(reader.result||'');document.getElementById('profilePhoto').innerHTML='<img src="'+pendingPhoto+'" alt="Prévia da foto">';};reader.readAsDataURL(file);});
+function saveProfile(){const title=document.getElementById('titleInput').value.trim()||'Meu perfil';localStorage.setItem('orbitaProfileTitle',title);if(pendingPhoto)localStorage.setItem('orbitaProfilePhoto',pendingPhoto);applyProfile();pendingPhoto=null;document.getElementById('photoInput').value='';document.getElementById('profileMessage').textContent='Perfil salvo neste navegador!';}
+applyProfile();
 </script>
 </body>
 </html>
