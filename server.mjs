@@ -101,9 +101,9 @@ const server = http.createServer(async (req,res) => {
       if (ownerTestPlan==='unrestricted') {
         const grounding=result.candidates?.[0]?.groundingMetadata;
         const sources=(grounding?.groundingChunks||[]).map(item=>item.web).filter(item=>item?.uri&&item?.title);
-        if (sources.length) reply += '\\n\\n**Fontes encontradas:**\\n' + [...new Map(sources.map(item=>[item.uri,item])).values()].slice(0,6).map(item=>'- ['+item.title+']('+item.uri+')').join('\\n');
+        if (sources.length) reply += '\n\n**Fontes encontradas:**\n' + [...new Map(sources.map(item=>[item.uri,item])).values()].slice(0,6).map(item=>'- ['+item.title+']('+item.uri+')').join('\n');
         const queries=grounding?.webSearchQueries||[];
-        if (queries.length) reply += '\\n\\n**Pesquisas realizadas:** ' + queries.slice(0,4).join('; ');
+        if (queries.length) reply += '\n\n**Pesquisas realizadas:** ' + queries.slice(0,4).join('; ');
       }
       return send(res,200,{reply});
     } catch(err) { return send(res,400,{error:err.message||'Não foi possível processar a mensagem.'}); }
