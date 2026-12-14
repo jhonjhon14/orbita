@@ -91,7 +91,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
     <p class="muted">Uma loja para personalizar seu avatar e, futuramente, trocar ou negociar itens com segurança.</p>
     <div class="sectionhead"><h2>Ofertas da hora</h2><span id="marketRefreshLabel">4 itens selecionados</span></div>
     <div class="marketlist" id="marketItems"></div>
-    <div class="notice">Compras e saldo são apenas demonstrações locais. Não há pagamentos, transferências ou mercado real nesta versão.</div>
+    <div class="notice">Compras e saldo são apenas demonstrações locais. Não há pagamentos, transferências ou mercado real nesta versão.<div id="marketCountdown" style="margin-top:8px;font-weight:700;color:#f3d18c">Próxima rotação em 60 minutos.</div></div>
   </section>
 
   <section class="page" id="profile">
@@ -129,12 +129,23 @@ function renderMarket(){
  const container=document.getElementById('marketItems');
  if(!container)return;
  container.innerHTML=marketHourSelection().map(item=>'<div class="card item"><div class="itemvisual" style="'+(item.bg?'background:'+item.bg:'')+'">'+item.icon+'</div><h3>'+item.name+'</h3><p>'+item.desc+'</p><span class="price">'+item.price+' ◈</span> <button class="btn" style="float:right" onclick="buy(this,'+item.price+')">Adquirir</button></div>').join('');
- const nextHour=60-new Date().getMinutes();
- document.getElementById('marketRefreshLabel').textContent='4 itens · renovação em até '+nextHour+' min';
+ updateMarketCountdown();
+}
+function updateMarketCountdown(){
+ const el=document.getElementById('marketCountdown');
+ if(!el)return;
+ const remaining=3600000-(Date.now()%3600000);
+ const minutes=Math.ceil(remaining/60000);
+ el.textContent='Próxima rotação em '+minutes+' '+(minutes===1?'minuto':'minutos')+'.';
 }
 let marketCurrentHour=Math.floor(Date.now()/3600000);
 renderMarket();
-setInterval(()=>{const hour=Math.floor(Date.now()/3600000);if(hour!==marketCurrentHour){marketCurrentHour=hour;renderMarket();}},15000);
+updateMarketCountdown();
+setInterval(()=>{
+ const hour=Math.floor(Date.now()/3600000);
+ if(hour!==marketCurrentHour){marketCurrentHour=hour;renderMarket();}
+ updateMarketCountdown();
+},15000);
 const labels={home:"Início",chat:"Assistente IA",study:"Modo Estudo",community:"Comunidades",market:"Mercado",profile:"Meu perfil"};
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id];window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
