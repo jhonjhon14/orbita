@@ -61,7 +61,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
   </section>
 
   <section class="page" id="study">
-    <div class="studybanner"><div class="eyebrow">Modo Estudo · sua aventura começa aqui</div><h1>Aprender pode ser uma exploração.</h1><p>Escolha um tema e entre em um ambiente que combina com o assunto. Complete missões, pratique e acompanhe sua evolução.</p><button class="btn primary" onclick="alert('Em uma próxima etapa, esta área poderá abrir uma trilha de aprendizagem personalizada.')">Montar minha trilha ↗</button></div>
+    <div class="studybanner"><div class="eyebrow">Modo Estudo · sua aventura começa aqui</div><h1>Aprender pode ser uma exploração.</h1><p>Escolha um tema e entre em um ambiente que combina com o assunto. Complete missões, pratique e acompanhe sua evolução.</p><button class="btn primary" onclick="go('study');document.querySelector('.subject').click()">Montar minha trilha ↗</button></div>
     <div class="sectionhead"><h2>Escolha seu universo</h2><span>Temas de demonstração</span></div>
     <div class="subjectgrid">
       <div class="card subject" onclick="subject('Astronomia','🪐','Explore planetas, estrelas, galáxias e os mistérios do universo.')"><div class="emoji">🪐</div><h3>Astronomia</h3><p>Explore o espaço, planetas e galáxias.</p><span class="tag">Missões espaciais</span></div>
@@ -71,7 +71,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
       <div class="card subject" onclick="subject('Programação','💻','Aprenda lógica, código e criação de seus próprios projetos e bots.')"><div class="emoji">💻</div><h3>Programação</h3><p>Crie projetos e aprenda a programar.</p><span class="tag">Oficina de criação</span></div>
       <div class="card subject" onclick="subject('Idiomas','🌍','Pratique vocabulário, conversação, leitura e compreensão.')"><div class="emoji">🌍</div><h3>Idiomas</h3><p>Pratique línguas com atividades.</p><span class="tag">Expedição linguística</span></div>
     </div>
-    <div class="card" id="subjectDetail" style="display:none;margin-top:16px"><div id="subjectText"></div><button class="btn primary" onclick="alert('A trilha personalizada ainda é uma funcionalidade planejada.')">Começar missão</button></div>
+    <div class="card" id="subjectDetail" style="display:none;margin-top:16px"><div id="subjectText"></div><button class="btn primary" id="startStudyButton" type="button" onclick="startStudyMission()">Começar missão ↗</button><div id="studyLesson" style="display:none;margin-top:18px;white-space:pre-wrap;line-height:1.7"></div></div>
   </section>
 
   <section class="page" id="community">
@@ -174,7 +174,40 @@ function addMsg(t,who){
   d.scrollIntoView({block:'nearest',behavior:'smooth'});
   return d;
 }
-function subject(name,emoji,desc){const el=document.getElementById('subjectDetail');el.style.display='block';document.getElementById('subjectText').innerHTML='<div class="eyebrow">Universo selecionado</div><h2>'+emoji+' '+name+'</h2><p class="muted">'+desc+'</p><p>Trilha sugerida: introdução → explicação interativa → exercício prático → desafio final.</p>';el.scrollIntoView({behavior:'smooth',block:'center'});}
+let selectedStudySubject = null;
+function subject(name,emoji,desc){
+  selectedStudySubject={name,emoji,desc};
+  const el=document.getElementById('subjectDetail');
+  el.style.display='block';
+  document.getElementById('subjectText').innerHTML='<div class="eyebrow">Universo selecionado</div><h2>'+emoji+' '+name+'</h2><p class="muted">'+desc+'</p><p>Sua missão terá uma explicação, um exemplo e um exercício para praticar.</p>';
+  document.getElementById('studyLesson').style.display='none';
+  document.getElementById('studyLesson').textContent='';
+  document.getElementById('startStudyButton').disabled=false;
+  document.getElementById('startStudyButton').textContent='Começar missão ↗';
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function startStudyMission(){
+  if(!selectedStudySubject) return;
+  const button=document.getElementById('startStudyButton');
+  const lesson=document.getElementById('studyLesson');
+  button.disabled=true;
+  button.textContent='Preparando sua aula…';
+  lesson.style.display='block';
+  lesson.textContent='A Órbita está preparando uma missão de aprendizagem para você…';
+  try{
+    const prompt='Atue como professora do Modo Estudo da Órbita. Crie uma primeira missão para um estudante iniciante sobre '+selectedStudySubject.name+'. Contexto: '+selectedStudySubject.desc+'. Responda em português brasileiro, com linguagem simples. Organize em: 1) objetivo da missão; 2) explicação curta e clara; 3) um exemplo; 4) um exercício para o estudante responder; 5) peça para ele enviar a resposta para receber correção. Não dê a resposta do exercício.';
+    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:prompt}]})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.error||'Não foi possível iniciar a missão.');
+    if(!data.reply) throw new Error('A IA não retornou a aula. Tente novamente.');
+    lesson.textContent=data.reply;
+  }catch(err){
+    lesson.textContent='Não consegui iniciar a missão. '+(err.message||'Verifique sua conexão e tente novamente.');
+  }finally{
+    button.disabled=false;
+    button.textContent='Gerar outra missão ↻';
+  }
+}
 function join(b){b.textContent='Solicitação enviada';b.disabled=true;b.style.opacity='.65'}
 let coins=1250;function buy(b,c){if(coins<c){alert('Moedas demonstrativas insuficientes.');return;}coins-=c;document.querySelector('.coin').textContent='◈ '+coins.toLocaleString('pt-BR')+' moedas';b.textContent='Adquirido ✓';b.disabled=true;}
 </script>
