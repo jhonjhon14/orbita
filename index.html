@@ -87,14 +87,18 @@
   <div class="card profileedit" style="margin-top:16px">
    <h2 style="margin-top:0">Plano da conta</h2>
    <p class="muted">Use esta área para testar a seleção entre os três planos no seu perfil. A escolha fica salva neste navegador e não cobra nem libera benefícios pagos automaticamente.</p>
-   <label for="profilePlan">Escolha qual plano deseja testar</label>
+   <label for="profilePlan">Plano para testar somente neste perfil</label>
    <select class="field" id="profilePlan">
-    <option value="free">Grátis — 5 imagens por dia (limite planejado)</option>
-    <option value="premium">Premium — 25 imagens por dia (limite planejado)</option>
-    <option value="unrestricted">Premium sem Restrições — 35 imagens por dia (limite planejado)</option>
+    <option value="free">Grátis</option>
+    <option value="premium">Premium</option>
+    <option value="unrestricted">Premium sem Restrições — teste do proprietário</option>
    </select>
-   <button class="btn primary" type="button" onclick="saveProfilePlan()">Testar este plano</button>
-   <div class="notice" id="profilePlanStatus" aria-live="polite">Selecione Grátis, Premium ou Premium sem Restrições e clique em “Testar este plano”. É uma prévia local; os recursos pagos e os limites de imagens ainda não estão ativos.</div>
+   <div id="ownerTokenWrap" style="display:none">
+    <label for="ownerTestToken">Chave de administrador para liberar o teste</label>
+    <input class="field" id="ownerTestToken" type="password" autocomplete="off" placeholder="Digite a chave configurada no Render">
+   </div>
+   <button class="btn primary" type="button" onclick="saveProfilePlan()">Ativar plano neste perfil</button>
+   <div class="notice" id="profilePlanStatus" aria-live="polite">Escolha um plano. O modo de teste do proprietário exige a chave de administrador do servidor e só altera o comportamento neste navegador.</div>
   </div>
   <div class="card profileedit" style="margin-top:16px">
    <label for="photoInput">Foto de perfil</label><input class="field" id="photoInput" type="file" accept="image/*">
@@ -112,7 +116,7 @@ function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 const form=document.getElementById('chatForm'),input=document.getElementById('chatInput'),messages=document.getElementById('messages'),chatHistory=[];
 function addMsg(t,who){const d=document.createElement('div');d.className='msg'+(who==='user'?' user':'');const s=document.createElement('small');s.textContent=who==='user'?'VOCÊ':'ÓRBITA IA';const c=document.createElement('div');c.textContent=t;d.append(s,c);messages.append(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});return d;}
-async function askAI(prompt,history){const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Não foi possível falar com o servidor.');if(!data.reply)throw new Error('A IA não retornou uma resposta. Tente novamente.');return data.reply;}
+async function askAI(prompt,history){const testToken=sessionStorage.getItem('orbitaOwnerTestToken')||'';const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history,ownerTestToken:testToken})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Não foi possível falar com o servidor.');if(!data.reply)throw new Error('A IA não retornou uma resposta. Tente novamente.');return data.reply;}
 async function sendChat(e){if(e)e.preventDefault();const value=input.value.trim();if(!value||form.dataset.busy==='true')return;const next=[...chatHistory,{role:'user',content:value}];addMsg(value,'user');input.value='';form.dataset.busy='true';const button=document.getElementById('sendChatButton');button.disabled=true;button.textContent='Pensando…';const loading=addMsg('Estou pensando na melhor forma de te responder…','bot');try{const reply=await askAI(value,next.slice(-12));loading.lastElementChild.textContent=reply;chatHistory.push({role:'user',content:value},{role:'assistant',content:reply});}catch(err){loading.lastElementChild.textContent='Não consegui obter uma resposta agora. '+(err.message||'Verifique sua conexão.');console.error(err);}finally{form.dataset.busy='false';button.disabled=false;button.textContent='Enviar ↑';input.focus();}}
 form.addEventListener('submit',sendChat);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
 const studyForm=document.getElementById('studyForm'),studyInput=document.getElementById('studyInput'),studyMessages=document.getElementById('studyMessages'),studyHistory=[];
@@ -155,12 +159,29 @@ function applyProfilePlan(){
  const plan=localStorage.getItem('orbitaProfilePlan')||'free';
  const select=document.getElementById('profilePlan');
  if(select)select.value=['free','premium','unrestricted'].includes(plan)?plan:'free';
- const names={free:'Grátis',premium:'Premium',unrestricted:'Premium sem Restrições'};
+ document.getElementById('ownerTokenWrap').style.display=select?.value==='unrestricted'?'block':'none';
  const status=document.getElementById('profilePlanStatus');
- if(status)status.textContent='Plano escolhido para teste: '+names[select?.value||'free']+'. A escolha fica salva somente neste navegador; não ativa assinatura, modelo Premium nem limites reais de imagens.';
+ if(status)status.textContent=select?.value==='unrestricted'?(sessionStorage.getItem('orbitaOwnerTestToken')?'Teste do proprietário ativado neste navegador.':'Para ativar o modo de teste, informe a chave de administrador do Render.'):'Plano '+(select?.value==='premium'?'Premium':'Grátis')+' selecionado apenas como identificação local. Benefícios pagos ainda não são liberados.';
 }
-function saveProfilePlan(){
+async function saveProfilePlan(){
  const plan=document.getElementById('profilePlan').value;
+ const status=document.getElementById('profilePlanStatus');
+ if(plan==='unrestricted'){
+  const token=document.getElementById('ownerTestToken').value.trim();
+  if(!token){status.textContent='Digite a chave de administrador configurada no Render para ativar o teste somente para você.';return;}
+  status.textContent='Verificando acesso…';
+  try{
+   const response=await fetch('/api/profile/test-mode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||'Acesso não autorizado.');
+   sessionStorage.setItem('orbitaOwnerTestToken',token);
+   localStorage.setItem('orbitaProfilePlan',plan);
+   status.textContent='Modo de teste ativado neste navegador. As respostas podem usar um tom mais direto e irreverente, mas as regras de segurança continuam valendo.';
+   document.getElementById('ownerTestToken').value='';
+  }catch(error){sessionStorage.removeItem('orbitaOwnerTestToken');status.textContent=error.message;}
+  return;
+ }
+ sessionStorage.removeItem('orbitaOwnerTestToken');
  localStorage.setItem('orbitaProfilePlan',plan);
  applyProfilePlan();
 }
