@@ -8,6 +8,32 @@
 :root{--bg:#0b1020;--panel:#121a30;--panel2:#18233e;--line:#263453;--text:#eef3ff;--muted:#9baaca;--purple:#9b8cff;--cyan:#64d8e8;--green:#7be0b1;--gold:#f4c96b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#25325d 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:24px 16px;background:#0c1326eF;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#9b8cff,#54d9e7);display:grid;place-items:center;color:#10162b;font-weight:900;font-size:20px}.brand strong{font-size:19px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:-3px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#7181a5;font-weight:800;padding:0 10px;margin-bottom:5px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;color:#aebbd8;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#202b4a;color:white}.nav .ico{width:22px;text-align:center;font-size:17px}.sidebottom{margin-top:auto;border:1px solid var(--line);background:#111b32;border-radius:15px;padding:13px}.avatarrow{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f5c96c,#f08fbd);display:grid;place-items:center;color:#25213b;font-weight:900}.muted{color:var(--muted)}.tiny{font-size:11px}.main{min-width:0;padding:26px clamp(18px,4vw,54px) 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#121b31;border-radius:999px;padding:7px 12px;font-size:12px;color:#c9d5ef}.coin{color:var(--gold)}.page{display:none}.page.active{display:block}.eyebrow{color:var(--cyan);font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;margin-bottom:24px}.hero-copy,.hero-art,.card{background:linear-gradient(145deg,#151f39,#11192e);border:1px solid var(--line);border-radius:22px}.hero-copy{padding:clamp(24px,4vw,42px)}h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0 14px}.hero-copy p{color:#b6c3df;max-width:620px;margin:0 0 22px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#202c4c;padding:10px 15px;border-radius:11px;font-weight:700}.btn.primary{background:linear-gradient(100deg,#9b8cff,#67d8e7);border:0;color:#10172c}.btn:hover{filter:brightness(1.12)}.hero-art{position:relative;overflow:hidden;min-height:250px;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,#344a80 0,#1c2c52 35%,#121a30 72%)}.planet{width:155px;height:155px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#e1c9ff,#9a8cf1 38%,#5557a8 72%,#282c65);box-shadow:0 0 65px #9185ff88, inset -18px -12px 30px #171d48;position:relative}.ring{position:absolute;width:230px;height:70px;border:9px solid #76dbe5aa;border-left-color:#c2aaff;border-bottom-color:#7e85d8;border-radius:50%;transform:rotate(-19deg)}.star{position:absolute;color:#e7eaff}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 26px}.stat{padding:17px 18px}.stat b{font-size:25px;display:block;margin:3px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:20px}.sectionhead span{color:var(--muted);font-size:12px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{padding:18px;min-height:155px;position:relative;overflow:hidden}.tile .bigico{font-size:26px}.tile h3{margin:10px 0 4px;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:12px}.tag{display:inline-block;border:1px solid #344365;color:#cbd7f3;border-radius:99px;padding:4px 8px;font-size:10px;margin-top:12px}.card{padding:20px}.chatlayout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}.chatbox{min-height:500px;display:flex;flex-direction:column}.chathead{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:15px}.boticon{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#9b8cff,#62d9e8);display:grid;place-items:center;color:#111a30;font-size:20px}.messages{padding:20px 4px;display:flex;flex-direction:column;gap:14px;flex:1}.msg{max-width:82%;padding:13px 15px;border-radius:15px;background:#1b2744;color:#e4ebff}.msg.user{align-self:flex-end;background:#3a3972}.msg small{display:block;color:#9daed3;font-size:10px;margin-bottom:4px}.compose{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:14px}.compose input{min-width:0;flex:1;background:#0c1428;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;outline:none}.sideinfo h3{margin:0 0 12px}.sideinfo p{font-size:12px;color:var(--muted)}.subjectgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.subject{padding:20px;cursor:pointer;transition:.15s}.subject:hover{transform:translateY(-2px);border-color:#7d80d7}.subject .emoji{font-size:30px}.subject h3{margin:10px 0 4px}.subject p{margin:0;color:var(--muted);font-size:12px}.studybanner{padding:28px;border-radius:20px;background:linear-gradient(115deg,#202e58,#263d67 60%,#3b376c);border:1px solid #4c5c8a;margin-bottom:18px}.studybanner h1{font-size:34px}.studybanner p{color:#d0dcf5;max-width:650px}.communitylist,.marketlist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.community{display:flex;gap:14px;align-items:center}.communityicon{width:52px;height:52px;border-radius:16px;background:#263a61;display:grid;place-items:center;font-size:24px}.community h3{margin:0}.community p{margin:3px 0;color:var(--muted);font-size:12px}.item{overflow:hidden}.itemvisual{height:115px;border-radius:13px;background:radial-gradient(circle at 35% 35%,#b8aaff,#555b9d 45%,#202b50);display:grid;place-items:center;font-size:45px;margin-bottom:13px}.item h3{margin:0 0 4px}.item p{font-size:12px;color:var(--muted);margin:0 0 12px}.price{color:var(--gold);font-weight:800}.avatar-select{display:block;width:100%;max-width:360px;margin:6px 0 14px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0c1428;color:var(--text)}#profile label{display:block;font-size:12px;color:var(--muted);font-weight:700}.profiletop{display:flex;align-items:center;gap:18px;padding:25px}.profiletop .avatar{width:120px;height:132px;font-size:25px;border-radius:18px;background:radial-gradient(circle,#354775,#17213b 70%);overflow:hidden;display:grid;place-items:center}.sidebottom .avatar:has(svg){overflow:hidden;padding:0}.profiletop .avatar:has(svg){overflow:hidden}.beta{background:#4a3b1c;color:#ffdb88;border:1px solid #80632c;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800}.notice{padding:13px 15px;border:1px solid #66552d;background:#30291b;color:#f1d99a;border-radius:12px;font-size:12px;margin-top:15px}.footer{color:#7180a1;font-size:11px;text-align:center;margin-top:35px}
+
+.admin-title{display:inline-block;margin:6px 6px 0 0;padding:5px 11px;border-radius:999px;background:linear-gradient(100deg,#f6d36e,#e99e36);color:#241a0b;border:1px solid #ffe39b;font-size:11px;font-weight:900;letter-spacing:.7px}
+.profiletop .avatar{position:relative}
+.profiletop .avatar::after{content:"ADMIN";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;padding:2px 7px;border-radius:999px;background:#f1c75f;color:#241a0b;font-size:9px;font-weight:900;letter-spacing:.6px}
+.admin-panel{border-color:#8b7137;background:linear-gradient(145deg,#1d2540,#121a30)}
+.admin-warning{margin:0 0 16px;font-size:11px}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.admin-form{display:grid;gap:9px;padding:15px;border:1px solid var(--line);border-radius:15px;background:#0e172b}
+.admin-form h3{margin:0 0 4px;font-size:15px}
+.admin-form label{font-size:11px!important}
+.admin-field{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#091225;color:var(--text)}
+.admin-field:focus{outline:2px solid #8e85ef;outline-offset:1px}
+.admin-form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.admin-form-row>div{min-width:0}
+.admin-form .btn{justify-self:start}
+.admin-feedback{min-height:16px;margin:0;color:var(--green);font-size:11px}
+.color-field{height:42px;padding:4px}
+.admin-custom-list{display:grid;gap:8px}
+.admin-custom-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#101a30}
+.admin-custom-row strong{font-size:13px}
+.admin-custom-row small{display:block;color:var(--muted);font-size:11px}
+.rarity-pill{display:inline-flex;align-items:center;gap:4px;margin:0 5px 7px 0;padding:3px 8px;border:1px solid currentColor;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.2px}
+.rarity-comum{color:#b7c2d5}.rarity-incomum{color:#75d4a8}.rarity-raro{color:#73b8ff}.rarity-epico{color:#c19aff}.rarity-lendario{color:#f4cb65}.rarity-mitico{color:#ff8ac8}
+.market-rarity{margin-top:8px}
+.hotbar-rarity{display:block;font-size:9px;opacity:.9}
+@media(max-width:700px){.admin-grid{grid-template-columns:1fr}.admin-form-row{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.app{grid-template-columns:76px minmax(0,1fr)}.sidebar{padding:18px 10px}.brand{justify-content:center;padding:0}.brand div:not(.logo),.navlabel,.nav button .navtxt,.sidebottom .profiletxt,.sidebottom .tiny{display:none}.nav button{justify-content:center;padding:12px 5px}.sidebottom{padding:9px}.avatarrow{justify-content:center}.hero{grid-template-columns:1fr}.hero-art{min-height:210px}.chatlayout{grid-template-columns:1fr}.sideinfo{display:none}}
 @media(max-width:600px){.main{padding:18px 13px 35px}.top{margin-bottom:18px}.grid3,.tiles,.subjectgrid,.communitylist,.marketlist{grid-template-columns:1fr}.hero-copy{padding:23px}.hero-art{min-height:180px}.stat{padding:14px}.grid3{grid-template-columns:repeat(3,1fr);gap:7px}.stat b{font-size:19px}.stat .muted{font-size:10px}.pill.hide-mobile{display:none}.msg{max-width:95%}}
 </style>
@@ -95,7 +121,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
   </section>
 
   <section class="page" id="profile">
-    <div class="card profiletop"><div class="avatar" id="profileAvatar">🧑</div><div><h1 style="font-size:27px;margin:0 0 5px">Meu perfil</h1><div class="muted">Explorador iniciante · Nível 1</div><span class="beta">✦ Fundador Beta — título reservado</span></div></div>
+    <div class="card profiletop"><div class="avatar" id="profileAvatar">🧑</div><div><h1 style="font-size:27px;margin:0 0 5px">Meu perfil</h1><div class="muted">Explorador iniciante · Nível 1</div><span class="admin-title">👑 ADMIN</span> <span class="beta">✦ Fundador Beta — título reservado</span></div></div>
     <div class="sectionhead"><h2>Personalize seu boneco</h2><span>Prévia ao vivo</span></div>
     <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.7fr);gap:20px;align-items:center">
       <div>
@@ -113,6 +139,47 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
     </div>
     <div class="sectionhead" style="margin-top:22px"><h2>Minha hotbar</h2><span>Itens que você comprou</span></div>
     <div class="card" id="avatarHotbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="muted">Você ainda não tem itens. Visite o Mercado!</span></div>
+    <div class="sectionhead" style="margin-top:22px"><h2>👑 Painel ADMIN</h2><span>Ferramentas do criador</span></div>
+    <div class="card admin-panel">
+      <div class="notice admin-warning">Modo demonstração local: moedas, itens e produtos são guardados apenas neste navegador. Ainda não existe login nem permissão ADMIN protegida no servidor; por isso, qualquer visitante pode ver e usar estas ferramentas no próprio navegador.</div>
+      <div class="admin-grid">
+        <form id="adminCoinsForm" class="admin-form">
+          <h3>Adicionar moedas</h3>
+          <label for="adminCoinAmount">Quantidade de moedas</label>
+          <input class="admin-field" id="adminCoinAmount" type="number" min="1" max="100000000" step="1" value="1000" required>
+          <button class="btn primary" type="submit">Adicionar moedas</button>
+          <p class="admin-feedback" id="adminCoinMessage" aria-live="polite"></p>
+        </form>
+        <form id="adminItemForm" class="admin-form">
+          <h3>Criar item para a loja</h3>
+          <label for="adminItemName">Nome do item</label>
+          <input class="admin-field" id="adminItemName" maxlength="36" placeholder="Ex.: Espada Nebulosa" required>
+          <div class="admin-form-row">
+            <div><label for="adminItemIcon">Ícone / emoji</label><input class="admin-field" id="adminItemIcon" maxlength="8" value="🌟" required></div>
+            <div><label for="adminItemPrice">Preço em moedas</label><input class="admin-field" id="adminItemPrice" type="number" min="1" max="100000000" value="500" required></div>
+          </div>
+          <label for="adminItemDesc">Descrição</label>
+          <input class="admin-field" id="adminItemDesc" maxlength="110" placeholder="Descreva o item" required>
+          <div class="admin-form-row">
+            <div><label for="adminItemRarity">Raridade</label><select class="admin-field" id="adminItemRarity"><option>Comum</option><option>Incomum</option><option selected>Raro</option><option>Épico</option><option>Lendário</option><option>Mítico</option></select></div>
+            <div><label for="adminItemSlot">Tipo de item</label><select class="admin-field" id="adminItemSlot"><option value="item">Item / acessório</option><option value="aura">Aura nas costas</option><option value="hat">Chapéu na cabeça</option></select></div>
+          </div>
+          <label for="adminItemColor">Cor do efeito / item</label>
+          <input class="admin-field color-field" id="adminItemColor" type="color" value="#9b8cff">
+          <button class="btn primary" type="submit">Adicionar à loja</button>
+          <p class="admin-feedback" id="adminItemMessage" aria-live="polite"></p>
+        </form>
+        <form id="adminGrantItemForm" class="admin-form">
+          <h3>Dar item para meu inventário</h3>
+          <label for="adminGrantItemSelect">Escolha um item da loja</label>
+          <select class="admin-field" id="adminGrantItemSelect"></select>
+          <button class="btn primary" type="submit">Liberar item para mim</button>
+          <p class="admin-feedback" id="adminGrantMessage" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="sectionhead"><h3>Itens que adicionei à loja</h3><span>Você pode remover seus próprios itens</span></div>
+      <div id="adminCustomItemsList" class="admin-custom-list"><span class="muted">Nenhum item personalizado ainda.</span></div>
+    </div>
     <div class="tiles" style="margin-top:16px"><div class="card tile"><div class="bigico">🏅</div><h3>Conquistas</h3><p>Seus títulos, troféus e marcos.</p></div><div class="card tile"><div class="bigico">⚙️</div><h3>Preferências</h3><p>Privacidade, temas e notificações.</p></div></div>
     <div class="notice">O título Fundador Beta está reservado como parte do conceito do projeto. A atribuição real aos seus amigos acontecerá quando existir cadastro e sistema de perfis.</div>
   </section>
@@ -121,34 +188,49 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
 </div>
 <script>
 const marketCatalog=[
- {icon:"🧢",name:"Boné Galáctico",desc:"Um acessório para exploradores do espaço.",price:250,bg:""},
- {icon:"🪽",name:"Asas Cósmicas",desc:"Um visual especial para seu personagem.",price:600,bg:"radial-gradient(circle,#d5a6ff,#654c9c 55%,#202b50)"},
- {icon:"🎒",name:"Mochila Exploradora",desc:"Leve seus equipamentos para qualquer missão.",price:400,bg:"radial-gradient(circle,#9ce8e4,#397c8c 55%,#202b50)"},
- {icon:"🏆",name:"Troféu de Conhecimento",desc:"Um símbolo de suas conquistas de estudo.",price:800,bg:"radial-gradient(circle,#f3d18c,#9c7447 55%,#202b50)"},
- {icon:"🚀",name:"Mini Foguete",desc:"Um companheiro para suas viagens espaciais.",price:350,bg:"radial-gradient(circle,#a6c9ff,#4565a2 55%,#202b50)"},
- {icon:"🌙",name:"Capa Lunar",desc:"Uma capa inspirada nos mistérios da Lua.",price:500,bg:"radial-gradient(circle,#c5d0e8,#596985 55%,#202b50)"},
- {icon:"🪐",name:"Pingente Saturno",desc:"Um detalhe cósmico para seu avatar.",price:300,bg:"radial-gradient(circle,#f2c78d,#9c7047 55%,#202b50)"},
- {icon:"🔭",name:"Óculos Astrônomo",desc:"Enxergue novas possibilidades de exploração.",price:450,bg:"radial-gradient(circle,#a3e2d5,#397c75 55%,#202b50)"},
- {icon:"💎",name:"Cristal Estelar",desc:"Um cristal raro encontrado no universo Órbita.",price:700,bg:"radial-gradient(circle,#d5a6ff,#654c9c 55%,#202b50)"},
- {icon:"🛡️",name:"Escudo Nebuloso",desc:"Um visual de proteção para grandes missões.",price:550,bg:"radial-gradient(circle,#9ce8e4,#397c8c 55%,#202b50)"},
- {icon:"🐱",name:"Mascote Lunar",desc:"Um pequeno amigo para acompanhar seus estudos.",price:900,bg:"radial-gradient(circle,#e8c6ff,#76569c 55%,#202b50)"},
- {icon:"✨",name:"Aura Estelar",desc:"Um brilho especial para seu personagem.",price:1000,bg:"radial-gradient(circle,#f3d18c,#9c7447 55%,#202b50)"},
- {icon:"🔥",name:"Aura de Fogo",desc:"Chamas cósmicas que envolvem suas costas.",price:1200,bg:"radial-gradient(circle,#ff9b45,#9e342d 55%,#202b50)"},
- {icon:"🕳️",name:"Aura Buraco Negro",desc:"Um vórtice gravitacional atrás do seu avatar.",price:1500,bg:"radial-gradient(circle,#9c83ff,#34245f 55%,#101426)"},
- {icon:"🦠",name:"Aura Vírus",desc:"Uma energia biológica cheia de partículas.",price:1100,bg:"radial-gradient(circle,#a4ef8c,#397a4d 55%,#202b50)"}
+ {icon:"🧢",name:"Boné Galáctico",desc:"Um acessório para exploradores do espaço.",price:250,bg:"",rarity:"Raro",slot:"hat"},
+ {icon:"🪽",name:"Asas Cósmicas",desc:"Um visual especial para seu personagem.",price:600,bg:"radial-gradient(circle,#d5a6ff,#654c9c 55%,#202b50)",rarity:"Épico",slot:"item"},
+ {icon:"🎒",name:"Mochila Exploradora",desc:"Leve seus equipamentos para qualquer missão.",price:400,bg:"radial-gradient(circle,#9ce8e4,#397c8c 55%,#202b50)",rarity:"Incomum",slot:"item"},
+ {icon:"🏆",name:"Troféu de Conhecimento",desc:"Um símbolo de suas conquistas de estudo.",price:800,bg:"radial-gradient(circle,#f3d18c,#9c7447 55%,#202b50)",rarity:"Épico",slot:"item"},
+ {icon:"🚀",name:"Mini Foguete",desc:"Um companheiro para suas viagens espaciais.",price:350,bg:"radial-gradient(circle,#a6c9ff,#4565a2 55%,#202b50)",rarity:"Raro",slot:"item"},
+ {icon:"🌙",name:"Capa Lunar",desc:"Uma capa inspirada nos mistérios da Lua.",price:500,bg:"radial-gradient(circle,#c5d0e8,#596985 55%,#202b50)",rarity:"Raro",slot:"item"},
+ {icon:"🪐",name:"Pingente Saturno",desc:"Um detalhe cósmico para seu avatar.",price:300,bg:"radial-gradient(circle,#f2c78d,#9c7047 55%,#202b50)",rarity:"Comum",slot:"item"},
+ {icon:"🔭",name:"Óculos Astrônomo",desc:"Enxergue novas possibilidades de exploração.",price:450,bg:"radial-gradient(circle,#a3e2d5,#397c75 55%,#202b50)",rarity:"Incomum",slot:"item"},
+ {icon:"💎",name:"Cristal Estelar",desc:"Um cristal raro encontrado no universo Órbita.",price:700,bg:"radial-gradient(circle,#d5a6ff,#654c9c 55%,#202b50)",rarity:"Lendário",slot:"item"},
+ {icon:"🛡️",name:"Escudo Nebuloso",desc:"Um visual de proteção para grandes missões.",price:550,bg:"radial-gradient(circle,#9ce8e4,#397c8c 55%,#202b50)",rarity:"Raro",slot:"item"},
+ {icon:"🐱",name:"Mascote Lunar",desc:"Um pequeno amigo para acompanhar seus estudos.",price:900,bg:"radial-gradient(circle,#e8c6ff,#76569c 55%,#202b50)",rarity:"Lendário",slot:"item"},
+ {icon:"✨",name:"Aura Estelar",desc:"Um brilho especial para seu personagem.",price:1000,bg:"radial-gradient(circle,#f3d18c,#9c7447 55%,#202b50)",rarity:"Lendário",slot:"aura",auraStyle:"star"},
+ {icon:"🔥",name:"Aura de Fogo",desc:"Chamas cósmicas que envolvem suas costas.",price:1200,bg:"radial-gradient(circle,#ff9b45,#9e342d 55%,#202b50)",rarity:"Épico",slot:"aura",auraStyle:"fire"},
+ {icon:"🕳️",name:"Aura Buraco Negro",desc:"Um vórtice gravitacional atrás do seu avatar.",price:1500,bg:"radial-gradient(circle,#9c83ff,#34245f 55%,#101426)",rarity:"Mítico",slot:"aura",auraStyle:"blackhole"},
+ {icon:"🦠",name:"Aura Vírus",desc:"Uma energia biológica cheia de partículas.",price:1100,bg:"radial-gradient(circle,#a4ef8c,#397a4d 55%,#202b50)",rarity:"Épico",slot:"aura",auraStyle:"virus"}
 ];
+function getCustomCatalog(){
+ try{const items=JSON.parse(localStorage.getItem('orbitaCustomCatalog')||'[]');return Array.isArray(items)?items:[];}catch(e){return [];}
+}
+function allMarketCatalog(){return [...marketCatalog,...getCustomCatalog()];}
+function rarityClass(rarity){return ({'Comum':'comum','Incomum':'incomum','Raro':'raro','Épico':'epico','Lendário':'lendario','Mítico':'mitico'})[rarity]||'comum';}
+function rarityBadge(rarity){const value=rarity||'Comum';return '<span class="rarity-pill rarity-'+rarityClass(value)+'">'+escapeHtml(value)+'</span>';}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function marketHourSelection(){
  const hour=Math.floor(Date.now()/3600000), pool=[...marketCatalog], selected=[];
  let seed=(hour+1)*9301+49297;
  const rand=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
  while(selected.length<4&&pool.length){selected.push(pool.splice(Math.floor(rand()*pool.length),1)[0]);}
- return selected;
+ return [...selected,...getCustomCatalog()];
 }
 function renderMarket(){
- const container=document.getElementById('marketItems');
- if(!container)return;
- const owned=getInventory();
- container.innerHTML=marketHourSelection().map(item=>{const bought=owned.some(x=>x.name===item.name);return '<div class="card item"><div class="itemvisual" style="'+(item.bg?'background:'+item.bg:'')+'">'+item.icon+'</div><h3>'+item.name+'</h3><p>'+item.desc+'</p><span class="price">'+item.price+' ◈</span> <button class="btn" style="float:right" '+(bought?'disabled':'')+' onclick="buy(this,'+item.price+',&quot;'+item.name+'&quot;,&quot;'+item.icon+'&quot;)">'+(bought?'Adquirido ✓':'Adquirir')+'</button></div>';}).join('');
+ const container=document.getElementById('marketItems');if(!container)return;
+ const items=marketHourSelection(), owned=getInventory();
+ const label=document.getElementById('marketRefreshLabel');
+ if(label)label.textContent='4 ofertas rotativas + '+getCustomCatalog().length+' criados';
+ container.innerHTML=items.map((item,index)=>{
+  const bought=owned.some(x=>x.name===item.name);
+  const bg=item.slot==='aura'&&item.auraColor?'radial-gradient(circle,'+item.auraColor+',#202b50 70%)':(item.bg||'');
+  return '<div class="card item"><div class="itemvisual" style="'+(bg?'background:'+bg:'')+'">'+escapeHtml(item.icon)+'</div><h3>'+escapeHtml(item.name)+'</h3><p>'+escapeHtml(item.desc)+'</p><div class="market-rarity">'+rarityBadge(item.rarity)+'</div><span class="price">'+Number(item.price).toLocaleString('pt-BR')+' ◈</span><button class="btn" style="float:right" data-market-index="'+index+'" '+(bought?'disabled':'')+'>'+(bought?'Adquirido ✓':'Adquirir')+'</button></div>';
+ }).join('');
+ container.querySelectorAll('[data-market-index]').forEach(button=>button.addEventListener('click',()=>{
+  const item=items[Number(button.dataset.marketIndex)];if(item)buy(button,item);
+ }));
  updateMarketCountdown();
 }
 function updateMarketCountdown(){
@@ -173,8 +255,9 @@ function avatarSvg(){
  const clothes=document.getElementById('avatarClothes')?.value||'#477bd1';
  const accessory=document.getElementById('avatarAccessory')?.value||'none';
  const equipped=getEquipped();
- const hasAura=equipped.some(item=>item.name==='Aura Estelar');
- const hasGalacticCap=equipped.some(item=>item.name==='Boné Galáctico');
+ const hatItem=equipped.find(item=>item.slot==='hat'||item.name==='Boné Galáctico');
+ const hasGalacticCap=Boolean(hatItem);
+ const capColor=hatItem&&/^#[0-9a-fA-F]{6}$/.test(hatItem.auraColor||'')?hatItem.auraColor:'#438de8';
  let hairShape='';
  if(hair==='short') hairShape='<path d="M67 94 Q58 38 119 34 Q181 37 173 100 L161 83 Q151 66 132 68 Q99 73 78 94Z" fill="'+hairColor+'"/>';
  if(hair==='curly') hairShape='<path d="M68 98 Q52 76 65 61 Q59 40 83 42 Q91 20 112 36 Q133 17 147 40 Q173 31 177 59 Q190 77 171 99 L158 78 Q143 65 126 69 Q96 69 80 94Z" fill="'+hairColor+'"/>';
@@ -188,14 +271,16 @@ function avatarSvg(){
  if(accessory==='headphones') extra='<g fill="none" stroke="#343c59" stroke-width="10"><path d="M64 103V86 Q64 35 120 35 Q176 35 176 86V103"/><rect x="56" y="94" width="18" height="38" rx="8" fill="#7e72d8" stroke="none"/><rect x="166" y="94" width="18" height="38" rx="8" fill="#7e72d8" stroke="none"/></g>';
  if(accessory==='earrings') extra='<g fill="#f4c64e"><circle cx="67" cy="128" r="6"/><circle cx="173" cy="128" r="6"/></g>';
  if(accessory==='scarf') extra='<path d="M78 174 Q119 191 162 174 L174 204 Q122 223 66 202Z" fill="#e05b63"/>';
- const auraLayer=equipped.filter(item=>item.name.startsWith("Aura ")).map(item=>{
- if(item.name==="Aura de Fogo")return '<g stroke-linecap="round"><path d="M75 215 Q38 175 62 143 Q35 108 69 77 Q69 115 91 125 Q80 91 111 57 Q105 112 126 128 Q149 96 143 68 Q181 104 157 145 Q194 180 163 215Z" fill="#ff642e" opacity=".8" stroke="#ffb34d" stroke-width="5"/><path d="M89 205 Q65 170 91 145 Q94 175 116 181 Q139 153 137 128 Q167 168 143 205Z" fill="#ffd35c" opacity=".9" stroke="none"/></g>';
- if(item.name==="Aura Buraco Negro")return '<g><ellipse cx="120" cy="142" rx="77" ry="93" fill="#6b42c8" opacity=".16"/><ellipse cx="120" cy="142" rx="59" ry="76" fill="none" stroke="#a98aff" stroke-width="9" opacity=".8"/><ellipse cx="120" cy="142" rx="43" ry="60" fill="#090b19" stroke="#e1a9ff" stroke-width="4"/><path d="M78 130 Q120 75 162 130 Q120 190 78 130Z" fill="none" stroke="#7edcff" stroke-width="4" opacity=".9"/></g>';
- if(item.name==="Aura Vírus")return '<g fill="#83df70" stroke="#c7ff9b" stroke-width="4"><circle cx="120" cy="140" r="48" opacity=".45"/><circle cx="63" cy="105" r="13"/><circle cx="176" cy="108" r="15"/><circle cx="67" cy="180" r="12"/><circle cx="174" cy="183" r="13"/><path d="M120 71v-20 M120 209v20 M51 140H31 M189 140h20 M79 99 65 84 M161 99l15-15 M80 181l-15 15 M160 181l15 15" fill="none" stroke-width="7" stroke-linecap="round"/></g>';
- return '<g fill="none" stroke-linecap="round"><path d="M83 190 Q28 159 47 105 Q55 82 78 75 M157 190 Q212 159 193 105 Q185 82 162 75" stroke="#ffe08a" stroke-width="13" opacity=".28"/><path d="M83 190 Q28 159 47 105 Q55 82 78 75 M157 190 Q212 159 193 105 Q185 82 162 75" stroke="#ffe8a8" stroke-width="3"/><circle cx="47" cy="105" r="5" fill="#fff0bd" stroke="none"/><circle cx="193" cy="105" r="5" fill="#fff0bd" stroke="none"/></g>';
+ const auraLayer=equipped.filter(item=>item.slot==='aura'||item.name.startsWith("Aura ")).map(item=>{
+ const style=item.auraStyle||(item.name==="Aura de Fogo"?"fire":item.name==="Aura Buraco Negro"?"blackhole":item.name==="Aura Vírus"?"virus":"star");
+ if(style==="fire")return '<g stroke-linecap="round"><path d="M75 215 Q38 175 62 143 Q35 108 69 77 Q69 115 91 125 Q80 91 111 57 Q105 112 126 128 Q149 96 143 68 Q181 104 157 145 Q194 180 163 215Z" fill="#ff642e" opacity=".8" stroke="#ffb34d" stroke-width="5"/><path d="M89 205 Q65 170 91 145 Q94 175 116 181 Q139 153 137 128 Q167 168 143 205Z" fill="#ffd35c" opacity=".9" stroke="none"/></g>';
+ if(style==="blackhole")return '<g><ellipse cx="120" cy="142" rx="77" ry="93" fill="#6b42c8" opacity=".16"/><ellipse cx="120" cy="142" rx="59" ry="76" fill="none" stroke="#a98aff" stroke-width="9" opacity=".8"/><ellipse cx="120" cy="142" rx="43" ry="60" fill="#090b19" stroke="#e1a9ff" stroke-width="4"/><path d="M78 130 Q120 75 162 130 Q120 190 78 130Z" fill="none" stroke="#7edcff" stroke-width="4" opacity=".9"/></g>';
+ if(style==="virus")return '<g fill="#83df70" stroke="#c7ff9b" stroke-width="4"><circle cx="120" cy="140" r="48" opacity=".45"/><circle cx="63" cy="105" r="13"/><circle cx="176" cy="108" r="15"/><circle cx="67" cy="180" r="12"/><circle cx="174" cy="183" r="13"/><path d="M120 71v-20 M120 209v20 M51 140H31 M189 140h20 M79 99 65 84 M161 99l15-15 M80 181l-15 15 M160 181l15 15" fill="none" stroke-width="7" stroke-linecap="round"/></g>';
+ const color=/^#[0-9a-fA-F]{6}$/.test(item.auraColor||'')?item.auraColor:'#ffe08a';
+ return '<g fill="none" stroke-linecap="round"><path d="M83 190 Q28 159 47 105 Q55 82 78 75 M157 190 Q212 159 193 105 Q185 82 162 75" stroke="'+color+'" stroke-width="14" opacity=".28"/><path d="M83 190 Q28 159 47 105 Q55 82 78 75 M157 190 Q212 159 193 105 Q185 82 162 75" stroke="'+color+'" stroke-width="4"/><circle cx="47" cy="105" r="5" fill="'+color+'" stroke="none"/><circle cx="193" cy="105" r="5" fill="'+color+'" stroke="none"/></g>';
  }).join("");
- const itemCap=hasGalacticCap?'<g><path d="M67 84 Q71 39 120 37 Q168 39 174 84 L160 91 Q119 77 79 93Z" fill="#438de8" stroke="#2454a0" stroke-width="3"/><path d="M116 79 Q160 73 190 94 Q157 107 116 92Z" fill="#2e68bd" stroke="#2454a0" stroke-width="3"/><path d="M93 48 Q120 34 148 48" fill="none" stroke="#8bc4ff" stroke-width="4" stroke-linecap="round"/></g>':'';
- return '<svg viewBox="0 0 240 260" width="100%" height="100%" role="img" aria-label="Avatar personalizado" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="246" rx="82" ry="9" fill="#10182b" opacity=".35"/>'+auraLayer+'<path d="M35 250 Q40 184 92 177 L148 177 Q200 184 205 250Z" fill="'+clothes+'"/><path d="M94 163h52v32q-26 22-52 0Z" fill="'+skin+'"/><path d="M72 103 Q70 66 120 64 Q170 66 168 103 L162 140 Q154 173 120 178 Q86 173 78 140Z" fill="'+skin+'"/><path d="M72 111 Q54 105 62 132 Q67 145 80 140 M168 111 Q186 105 178 132 Q173 145 160 140" fill="'+skin+'"/>'+hairShape+itemCap+'<ellipse cx="101" cy="117" rx="5" ry="7" fill="#29212a"/><ellipse cx="139" cy="117" rx="5" ry="7" fill="#29212a"/><path d="M109 143 Q120 153 131 143" fill="none" stroke="#8b4544" stroke-width="4" stroke-linecap="round"/><path d="M89 101 Q101 94 111 101 M129 101 Q139 94 151 101" fill="none" stroke="'+hairColor+'" stroke-width="4" stroke-linecap="round"/>'+extra+equipped.filter(item=>item.name!=='Aura Estelar'&&item.name!=='Boné Galáctico').map(item=>'<g><circle cx="190" cy="'+(42+equipped.indexOf(item)*48)+'" r="23" fill="#26385f" stroke="#f3d18c" stroke-width="3"/><text x="190" y="'+(51+equipped.indexOf(item)*48)+'" text-anchor="middle" font-size="24">'+item.icon+'</text></g>').join('')+'</svg>';
+ const itemCap=hasGalacticCap?'<g><path d="M67 84 Q71 39 120 37 Q168 39 174 84 L160 91 Q119 77 79 93Z" fill="'+capColor+'" stroke="#2454a0" stroke-width="3"/><path d="M116 79 Q160 73 190 94 Q157 107 116 92Z" fill="'+capColor+'" stroke="#2454a0" stroke-width="3"/><path d="M93 48 Q120 34 148 48" fill="none" stroke="#b7dcff" stroke-width="4" stroke-linecap="round"/></g>':'';
+ return '<svg viewBox="0 0 240 260" width="100%" height="100%" role="img" aria-label="Avatar personalizado" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="246" rx="82" ry="9" fill="#10182b" opacity=".35"/>'+auraLayer+'<path d="M35 250 Q40 184 92 177 L148 177 Q200 184 205 250Z" fill="'+clothes+'"/><path d="M94 163h52v32q-26 22-52 0Z" fill="'+skin+'"/><path d="M72 103 Q70 66 120 64 Q170 66 168 103 L162 140 Q154 173 120 178 Q86 173 78 140Z" fill="'+skin+'"/><path d="M72 111 Q54 105 62 132 Q67 145 80 140 M168 111 Q186 105 178 132 Q173 145 160 140" fill="'+skin+'"/>'+hairShape+itemCap+'<ellipse cx="101" cy="117" rx="5" ry="7" fill="#29212a"/><ellipse cx="139" cy="117" rx="5" ry="7" fill="#29212a"/><path d="M109 143 Q120 153 131 143" fill="none" stroke="#8b4544" stroke-width="4" stroke-linecap="round"/><path d="M89 101 Q101 94 111 101 M129 101 Q139 94 151 101" fill="none" stroke="'+hairColor+'" stroke-width="4" stroke-linecap="round"/>'+extra+equipped.filter(item=>item.slot!=='aura'&&item.slot!=='hat'&&item.name!=='Aura Estelar'&&item.name!=='Boné Galáctico').map(item=>'<g><circle cx="190" cy="'+(42+equipped.indexOf(item)*48)+'" r="23" fill="#26385f" stroke="#f3d18c" stroke-width="3"/><text x="190" y="'+(51+equipped.indexOf(item)*48)+'" text-anchor="middle" font-size="24">'+item.icon+'</text></g>').join('')+'</svg>';
 }
 function updateAvatarPreview(){
  const svg=avatarSvg();
@@ -324,12 +409,27 @@ async function startStudyMission(){
   }
 }
 function join(b){b.textContent='Solicitação enviada';b.disabled=true;b.style.opacity='.65'}
-function getInventory(){try{return JSON.parse(localStorage.getItem('orbitaInventory')||'[]')}catch(e){return []}}
-function getEquipped(){try{const value=JSON.parse(localStorage.getItem('orbitaEquipped')||'[]');return Array.isArray(value)?value:(value?[value]:[])}catch(e){return []}}
+function getInventory(){
+ try{
+  const raw=JSON.parse(localStorage.getItem('orbitaInventory')||'[]');
+  const catalog=allMarketCatalog();
+  return (Array.isArray(raw)?raw:[]).map(item=>({...((catalog.find(x=>x.name===item.name))||{}),...item,rarity:item.rarity||catalog.find(x=>x.name===item.name)?.rarity||'Comum',slot:item.slot||catalog.find(x=>x.name===item.name)?.slot||'item'}));
+ }catch(e){return []}
+}
+function getEquipped(){
+ try{
+  const raw=JSON.parse(localStorage.getItem('orbitaEquipped')||'[]'), values=Array.isArray(raw)?raw:(raw?[raw]:[]);
+  const catalog=allMarketCatalog();
+  return values.map(item=>({...((catalog.find(x=>x.name===item.name))||{}),...item,rarity:item.rarity||catalog.find(x=>x.name===item.name)?.rarity||'Comum',slot:item.slot||catalog.find(x=>x.name===item.name)?.slot||'item'}));
+ }catch(e){return []}
+}
 function renderHotbar(){
  const el=document.getElementById('avatarHotbar');if(!el)return;
  const items=getInventory(), equipped=getEquipped();
- el.innerHTML=items.length?items.map((item,i)=>{const active=equipped.some(x=>x.name===item.name);return '<button class="btn '+(active?'primary':'')+'" type="button" onclick="equipItem('+i+')" title="'+(active?'Remover do boneco':'Equipar no boneco')+'">'+item.icon+' '+item.name+(active?' · Equipado':' · Equipar')+'</button>';}).join(''):'<span class="muted">Você ainda não tem itens. Visite o Mercado!</span>';
+ el.innerHTML=items.length?items.map((item,i)=>{
+  const active=equipped.some(x=>x.name===item.name);
+  return '<button class="btn '+(active?'primary':'')+'" type="button" onclick="equipItem('+i+')" title="'+(active?'Remover do boneco':'Equipar no boneco')+'">'+escapeHtml(item.icon)+' '+escapeHtml(item.name)+(active?' · Equipado':' · Equipar')+'<span class="hotbar-rarity">'+escapeHtml(item.rarity||'Comum')+'</span></button>';
+ }).join(''):'<span class="muted">Você ainda não tem itens. Visite o Mercado!</span>';
 }
 function equipItem(index){
  const items=getInventory();if(!items[index])return;
@@ -338,13 +438,84 @@ function equipItem(index){
  localStorage.setItem('orbitaEquipped',JSON.stringify(next));
  renderHotbar();updateAvatarPreview();
 }
-let coins=1250;
-function buy(b,c,name,icon){
- if(coins<c){alert('Moedas demonstrativas insuficientes.');return;}
- coins-=c;document.querySelector('.coin').textContent='◈ '+coins.toLocaleString('pt-BR')+' moedas';
- const items=getInventory();if(!items.some(x=>x.name===name)){items.push({name,icon});localStorage.setItem('orbitaInventory',JSON.stringify(items));}
- b.textContent='Adquirido ✓';b.disabled=true;renderHotbar();
+function readStoredCoins(){
+ const value=Number(localStorage.getItem('orbitaCoins'));
+ return Number.isSafeInteger(value)&&value>=0?value:1250;
 }
+let coins=readStoredCoins();
+function updateCoinUI(){
+ document.querySelectorAll('.coin').forEach(el=>el.textContent='◈ '+coins.toLocaleString('pt-BR')+' moedas');
+}
+function saveCoins(){localStorage.setItem('orbitaCoins',String(coins));updateCoinUI();}
+function buy(button,item){
+ const price=Number(item.price);
+ if(!Number.isFinite(price)||price<1)return;
+ if(coins<price){alert('Moedas demonstrativas insuficientes.');return;}
+ coins-=price;saveCoins();
+ const items=getInventory();
+ if(!items.some(x=>x.name===item.name)){
+  items.push({...item});localStorage.setItem('orbitaInventory',JSON.stringify(items));
+ }
+ button.textContent='Adquirido ✓';button.disabled=true;renderHotbar();
+}
+function saveCustomCatalog(items){localStorage.setItem('orbitaCustomCatalog',JSON.stringify(items));}
+function refreshAdminItemSelect(){
+ const select=document.getElementById('adminGrantItemSelect');if(!select)return;
+ const items=allMarketCatalog();
+ select.innerHTML=items.map((item,index)=>'<option value="'+index+'">'+escapeHtml(item.icon)+' '+escapeHtml(item.name)+' · '+escapeHtml(item.rarity||'Comum')+'</option>').join('');
+}
+function renderAdminCustomItems(){
+ const el=document.getElementById('adminCustomItemsList');if(!el)return;
+ const items=getCustomCatalog();
+ el.innerHTML=items.length?items.map(item=>'<div class="admin-custom-row"><div><strong>'+escapeHtml(item.icon)+' '+escapeHtml(item.name)+'</strong><small>'+escapeHtml(item.rarity)+' · '+Number(item.price).toLocaleString('pt-BR')+' moedas · '+(item.slot==='aura'?'Aura':item.slot==='hat'?'Chapéu':'Item')+'</small></div><button class="btn" type="button" data-remove-custom="'+escapeHtml(item.id)+'">Remover</button></div>').join(''):'<span class="muted">Nenhum item personalizado ainda.</span>';
+ el.querySelectorAll('[data-remove-custom]').forEach(button=>button.addEventListener('click',()=>{
+  const next=getCustomCatalog().filter(item=>item.id!==button.dataset.removeCustom);
+  saveCustomCatalog(next);renderAdminCustomItems();refreshAdminItemSelect();renderMarket();
+ }));
+}
+function setupAdminPanel(){
+ const coinForm=document.getElementById('adminCoinsForm');
+ coinForm?.addEventListener('submit',event=>{
+  event.preventDefault();
+  const amount=Number(document.getElementById('adminCoinAmount').value);
+  const message=document.getElementById('adminCoinMessage');
+  if(!Number.isSafeInteger(amount)||amount<1||amount>100000000){message.textContent='Digite uma quantidade válida.';return;}
+  coins+=amount;saveCoins();message.textContent='+'+amount.toLocaleString('pt-BR')+' moedas adicionadas ao seu saldo local.';
+  coinForm.reset();document.getElementById('adminCoinAmount').value='1000';
+ });
+ const itemForm=document.getElementById('adminItemForm');
+ itemForm?.addEventListener('submit',event=>{
+  event.preventDefault();
+  const name=document.getElementById('adminItemName').value.trim();
+  const icon=document.getElementById('adminItemIcon').value.trim();
+  const desc=document.getElementById('adminItemDesc').value.trim();
+  const price=Number(document.getElementById('adminItemPrice').value);
+  const rarity=document.getElementById('adminItemRarity').value;
+  const slot=document.getElementById('adminItemSlot').value;
+  const color=document.getElementById('adminItemColor').value;
+  const message=document.getElementById('adminItemMessage');
+  if(!name||!icon||!desc||!Number.isSafeInteger(price)||price<1||price>100000000){message.textContent='Preencha os campos com valores válidos.';return;}
+  if(allMarketCatalog().some(item=>item.name.toLowerCase()===name.toLowerCase())){message.textContent='Já existe um item com esse nome.';return;}
+  const item={id:'custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,icon,desc,price,rarity,slot,auraColor:color,auraStyle:slot==='aura'?'custom':undefined,bg:slot==='aura'?'radial-gradient(circle,'+color+',#202b50 70%)':''};
+  const items=getCustomCatalog();items.push(item);saveCustomCatalog(items);
+  itemForm.reset();document.getElementById('adminItemIcon').value='🌟';document.getElementById('adminItemPrice').value='500';document.getElementById('adminItemColor').value='#9b8cff';
+  message.textContent='Item adicionado! Ele já aparece na loja.';
+  renderAdminCustomItems();refreshAdminItemSelect();renderMarket();
+ });
+ const grantForm=document.getElementById('adminGrantItemForm');
+ grantForm?.addEventListener('submit',event=>{
+  event.preventDefault();
+  const item=allMarketCatalog()[Number(document.getElementById('adminGrantItemSelect').value)];
+  const message=document.getElementById('adminGrantMessage');
+  if(!item){message.textContent='Escolha um item válido.';return;}
+  const inventory=getInventory();
+  if(inventory.some(x=>x.name===item.name)){message.textContent='Você já tem esse item no inventário.';return;}
+  inventory.push({...item});localStorage.setItem('orbitaInventory',JSON.stringify(inventory));
+  renderHotbar();message.textContent=item.name+' foi liberado para seu inventário.';
+ });
+ renderAdminCustomItems();refreshAdminItemSelect();updateCoinUI();
+}
+setupAdminPanel();
 </script>
 </body>
 </html>
