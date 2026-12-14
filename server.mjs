@@ -61,9 +61,10 @@ const server = http.createServer(async (req,res) => {
   if (req.method==='POST' && url.pathname==='/api/profile/test-mode') {
     try {
       const body=await readBody(req);
-      const configured=(process.env.ADMIN_ACCESS_TOKEN||'').trim();
-      if (!configured || typeof body.token!=='string' || body.token.length<16 || body.token!==configured) return send(res,403,{error:'Chave inválida. Confira a chave de administrador configurada no Render.'});
       if (!['premium','unrestricted'].includes(body.plan)) return send(res,400,{error:'Plano de teste inválido.'});
+      const keyName=body.plan==='unrestricted'?'UNRESTRICTED_ACCESS_TOKEN':'ADMIN_ACCESS_TOKEN';
+      const configured=(process.env[keyName]||'').trim();
+      if (!configured || typeof body.token!=='string' || body.token.length<32 || body.token!==configured) return send(res,403,{error:'Chave inválida para este plano. Confira a chave privada configurada no Render.'});
       return send(res,200,{ok:true,plan:body.plan});
     } catch(err) { return send(res,400,{error:err.message||'Não foi possível validar o acesso.'}); }
   }
@@ -73,9 +74,11 @@ const server = http.createServer(async (req,res) => {
     try {
       const body=await readBody(req);
       if (!Array.isArray(body.messages)||!body.messages.length) return send(res,400,{error:'Envie uma mensagem para começar.'});
-      const configured=(process.env.ADMIN_ACCESS_TOKEN||'').trim();
-      const ownerTestMode=Boolean(configured && typeof body.ownerTestToken==='string' && body.ownerTestToken===configured && ['premium','unrestricted'].includes(body.ownerTestPlan));
-      const ownerTestPlan=ownerTestMode?body.ownerTestPlan:'free';
+      const requestedPlan=body.ownerTestPlan;
+      const keyName=requestedPlan==='unrestricted'?'UNRESTRICTED_ACCESS_TOKEN':'ADMIN_ACCESS_TOKEN';
+      const configured=(process.env[keyName]||'').trim();
+      const ownerTestMode=Boolean(configured && typeof body.ownerTestToken==='string' && body.ownerTestToken===configured && ['premium','unrestricted'].includes(requestedPlan));
+      const ownerTestPlan=ownerTestMode?requestedPlan:'free';
       const messages=body.messages.slice(-12).map(m=>{
         if (!['user','assistant'].includes(m?.role)||typeof m.content!=='string') throw new Error('Formato de conversa inválido.');
         const content=m.content.trim();
