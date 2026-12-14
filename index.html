@@ -89,12 +89,8 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
   <section class="page" id="market">
     <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Personalize sua jornada</div><h1 style="font-size:34px;margin:5px 0">Mercado</h1></div><span>Itens demonstrativos</span></div>
     <p class="muted">Uma loja para personalizar seu avatar e, futuramente, trocar ou negociar itens com segurança.</p>
-    <div class="marketlist">
-      <div class="card item"><div class="itemvisual">🧢</div><h3>Boné Galáctico</h3><p>Um acessório para exploradores do espaço.</p><span class="price">250 ◈</span> <button class="btn" style="float:right" onclick="buy(this,250)">Adquirir</button></div>
-      <div class="card item"><div class="itemvisual" style="background:radial-gradient(circle,#d5a6ff,#654c9c 55%,#202b50)">🪽</div><h3>Asas Cósmicas</h3><p>Um visual especial para seu personagem.</p><span class="price">600 ◈</span> <button class="btn" style="float:right" onclick="buy(this,600)">Adquirir</button></div>
-      <div class="card item"><div class="itemvisual" style="background:radial-gradient(circle,#9ce8e4,#397c8c 55%,#202b50)">🎒</div><h3>Mochila Exploradora</h3><p>Leve seus equipamentos para qualquer missão.</p><span class="price">400 ◈</span> <button class="btn" style="float:right" onclick="buy(this,400)">Adquirir</button></div>
-      <div class="card item"><div class="itemvisual" style="background:radial-gradient(circle,#f3d18c,#9c7447 55%,#202b50)">🏆</div><h3>Troféu de Conhecimento</h3><p>Um símbolo de suas conquistas de estudo.</p><span class="price">800 ◈</span> <button class="btn" style="float:right" onclick="buy(this,800)">Adquirir</button></div>
-    </div>
+    <div class="sectionhead"><h2>Ofertas da hora</h2><span id="marketRefreshLabel">4 itens selecionados</span></div>
+    <div class="marketlist" id="marketItems"></div>
     <div class="notice">Compras e saldo são apenas demonstrações locais. Não há pagamentos, transferências ou mercado real nesta versão.</div>
   </section>
 
@@ -108,6 +104,37 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
 </main>
 </div>
 <script>
+const marketCatalog=[
+ {icon:"🧢",name:"Boné Galáctico",desc:"Um acessório para exploradores do espaço.",price:250,bg:""},
+ {icon:"🪽",name:"Asas Cósmicas",desc:"Um visual especial para seu personagem.",price:600,bg:"radial-gradient(circle,#d5a6ff,#654c9c 55%,#202b50)"},
+ {icon:"🎒",name:"Mochila Exploradora",desc:"Leve seus equipamentos para qualquer missão.",price:400,bg:"radial-gradient(circle,#9ce8e4,#397c8c 55%,#202b50)"},
+ {icon:"🏆",name:"Troféu de Conhecimento",desc:"Um símbolo de suas conquistas de estudo.",price:800,bg:"radial-gradient(circle,#f3d18c,#9c7447 55%,#202b50)"},
+ {icon:"🚀",name:"Mini Foguete",desc:"Um companheiro para suas viagens espaciais.",price:350,bg:"radial-gradient(circle,#a6c9ff,#4565a2 55%,#202b50)"},
+ {icon:"🌙",name:"Capa Lunar",desc:"Uma capa inspirada nos mistérios da Lua.",price:500,bg:"radial-gradient(circle,#c5d0e8,#596985 55%,#202b50)"},
+ {icon:"🪐",name:"Pingente Saturno",desc:"Um detalhe cósmico para seu avatar.",price:300,bg:"radial-gradient(circle,#f2c78d,#9c7047 55%,#202b50)"},
+ {icon:"🔭",name:"Óculos Astrônomo",desc:"Enxergue novas possibilidades de exploração.",price:450,bg:"radial-gradient(circle,#a3e2d5,#397c75 55%,#202b50)"},
+ {icon:"💎",name:"Cristal Estelar",desc:"Um cristal raro encontrado no universo Órbita.",price:700,bg:"radial-gradient(circle,#d5a6ff,#654c9c 55%,#202b50)"},
+ {icon:"🛡️",name:"Escudo Nebuloso",desc:"Um visual de proteção para grandes missões.",price:550,bg:"radial-gradient(circle,#9ce8e4,#397c8c 55%,#202b50)"},
+ {icon:"🐱",name:"Mascote Lunar",desc:"Um pequeno amigo para acompanhar seus estudos.",price:900,bg:"radial-gradient(circle,#e8c6ff,#76569c 55%,#202b50)"},
+ {icon:"✨",name:"Aura Estelar",desc:"Um brilho especial para seu personagem.",price:1000,bg:"radial-gradient(circle,#f3d18c,#9c7447 55%,#202b50)"}
+];
+function marketHourSelection(){
+ const hour=Math.floor(Date.now()/3600000), pool=[...marketCatalog], selected=[];
+ let seed=(hour+1)*9301+49297;
+ const rand=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+ while(selected.length<4&&pool.length){selected.push(pool.splice(Math.floor(rand()*pool.length),1)[0]);}
+ return selected;
+}
+function renderMarket(){
+ const container=document.getElementById('marketItems');
+ if(!container)return;
+ container.innerHTML=marketHourSelection().map(item=>'<div class="card item"><div class="itemvisual" style="'+(item.bg?'background:'+item.bg:'')+'">'+item.icon+'</div><h3>'+item.name+'</h3><p>'+item.desc+'</p><span class="price">'+item.price+' ◈</span> <button class="btn" style="float:right" onclick="buy(this,'+item.price+')">Adquirir</button></div>').join('');
+ const nextHour=60-new Date().getMinutes();
+ document.getElementById('marketRefreshLabel').textContent='4 itens · renovação em até '+nextHour+' min';
+}
+let marketCurrentHour=Math.floor(Date.now()/3600000);
+renderMarket();
+setInterval(()=>{const hour=Math.floor(Date.now()/3600000);if(hour!==marketCurrentHour){marketCurrentHour=hour;renderMarket();}},15000);
 const labels={home:"Início",chat:"Assistente IA",study:"Modo Estudo",community:"Comunidades",market:"Mercado",profile:"Meu perfil"};
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id];window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
