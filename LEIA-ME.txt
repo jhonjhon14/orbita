@@ -1,0 +1,18 @@
+ORBITA — PROTOTIPO COM CHAT PREPARADO PARA IA REAL
+
+Arquivos:
+- index.html: interface da plataforma.
+- server.mjs: servidor que protege a chave e chama a OpenAI Responses API.
+- package.json: comando de inicialização.
+- .env.example: modelo das variáveis secretas.
+
+HOSPEDAGEM
+1. Use Node.js 20 ou superior.
+2. Comando de inicialização: npm start
+3. Configure OPENAI_API_KEY como variável secreta no provedor.
+4. Opcional: configure OPENAI_MODEL para um modelo habilitado na sua conta.
+
+IMPORTANTE
+- Nunca coloque a chave da API no HTML nem publique o arquivo .env.
+- A assinatura do ChatGPT não inclui automaticamente uso da API; o uso da API tem cobrança separada.
+- Antes de abrir ao público, adicione autenticação, limites de uso, moderação e controles de privacidade.
