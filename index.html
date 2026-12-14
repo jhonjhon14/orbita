@@ -19,6 +19,7 @@
   <button class="active" data-page="home"><span class="ico">⌂</span><span class="navtxt">Início</span></button>
   <button data-page="chat"><span class="ico">✧</span><span class="navtxt">Conversar com IA</span></button>
   <button data-page="study"><span class="ico">◎</span><span class="navtxt">Modo Estudo</span></button>
+  <button data-page="communities"><span class="ico">♧</span><span class="navtxt">Comunidades</span></button>
   <button data-page="plans"><span class="ico">♡</span><span class="navtxt">Planos e Pix</span></button>
  </nav></div>
  <div><div class="navlabel">SUA CONTA</div><nav class="nav"><button data-page="profile"><span class="ico">◉</span><span class="navtxt">Meu perfil</span></button></nav></div>
@@ -45,6 +46,22 @@
   <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Aprenda no seu ritmo</div><h1 style="font-size:34px;margin:5px 0">Modo Estudo</h1></div></div>
   <p class="muted">Escolha um assunto. A Órbita vai preparar uma explicação simples, um exemplo e um exercício para você praticar.</p>
   <div class="card profileedit"><label for="studyTopic">Qual assunto você quer estudar?</label><input class="field" id="studyTopic" placeholder="Ex.: matemática, história, inglês, programação..."><button class="btn primary" id="studyButton" onclick="startStudy()">Preparar minha aula ↗</button><div id="studyResult" style="white-space:pre-wrap;line-height:1.7;margin-top:18px"></div></div>
+ </section>
+ <section class="page" id="communities">
+  <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Aprenda em grupo</div><h1 style="font-size:34px;margin:5px 0">Comunidades de Estudo</h1></div></div>
+  <p class="muted">Encontre pessoas que estudam os mesmos assuntos ou crie sua própria comunidade.</p>
+  <div class="card profileedit">
+   <h2 style="margin-top:0">Criar comunidade</h2>
+   <p class="muted">A criação custa R$ 5,00. Você escolhe quantas pessoas poderão participar.</p>
+   <label for="communityName">Nome da comunidade</label><input class="field" id="communityName" maxlength="60" placeholder="Ex.: Matemática para iniciantes">
+   <label for="communityTopic">Assunto de estudo</label><input class="field" id="communityTopic" maxlength="80" placeholder="Ex.: Matemática, inglês, programação...">
+   <label for="communityCapacity">Máximo de participantes (de 2 até 10.000)</label><input class="field" id="communityCapacity" type="number" min="2" max="10000" step="1" value="100" inputmode="numeric">
+   <button class="btn primary" type="button" onclick="requestCommunityPix()">Pagar R$ 5 e criar comunidade ↗</button>
+   <div id="communityCreateStatus" class="notice" aria-live="polite">Depois do pagamento, a confirmação ainda será manual. A comunidade só deve ser criada após a confirmação.</div>
+  </div>
+  <div class="sectionhead"><h2>Comunidades disponíveis</h2></div>
+  <div id="communityList" class="tiles"><div class="card tile"><p class="muted">Nenhuma comunidade cadastrada neste navegador ainda.</p></div></div>
+  <div class="notice">Aviso: esta é a primeira interface. As comunidades ainda não estão sincronizadas entre diferentes pessoas ou aparelhos; a integração compartilhada e a confirmação automática do Pix ainda precisam ser concluídas.</div>
  </section>
  <section class="page" id="plans">
   <div class="sectionhead" style="margin-top:0"><div><div class="eyebrow">Apoie a Órbita</div><h1 style="font-size:34px;margin:5px 0">Planos e pagamentos</h1></div></div>
@@ -75,7 +92,7 @@
 </main>
 </div>
 <script>
-const labels={home:'Início',chat:'Conversar com IA',study:'Modo Estudo',plans:'Planos e Pix',profile:'Meu perfil'};
+const labels={home:'Início',chat:'Conversar com IA',study:'Modo Estudo',communities:'Comunidades',plans:'Planos e Pix',profile:'Meu perfil'};
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||'Início';window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 const form=document.getElementById('chatForm'),input=document.getElementById('chatInput'),messages=document.getElementById('messages'),chatHistory=[];
@@ -84,6 +101,32 @@ async function askAI(prompt,history){const response=await fetch('/api/chat',{met
 async function sendChat(e){if(e)e.preventDefault();const value=input.value.trim();if(!value||form.dataset.busy==='true')return;const next=[...chatHistory,{role:'user',content:value}];addMsg(value,'user');input.value='';form.dataset.busy='true';const button=document.getElementById('sendChatButton');button.disabled=true;button.textContent='Pensando…';const loading=addMsg('Estou pensando na melhor forma de te responder…','bot');try{const reply=await askAI(value,next.slice(-12));loading.lastElementChild.textContent=reply;chatHistory.push({role:'user',content:value},{role:'assistant',content:reply});}catch(err){loading.lastElementChild.textContent='Não consegui obter uma resposta agora. '+(err.message||'Verifique sua conexão.');console.error(err);}finally{form.dataset.busy='false';button.disabled=false;button.textContent='Enviar ↑';input.focus();}}
 form.addEventListener('submit',sendChat);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
 async function startStudy(){const topic=document.getElementById('studyTopic').value.trim();const result=document.getElementById('studyResult');const button=document.getElementById('studyButton');if(!topic){result.textContent='Digite um assunto para começar.';return;}button.disabled=true;button.textContent='Preparando aula…';result.textContent='A Órbita está preparando sua aula…';const prompt='Atue como professora particular. Prepare uma aula inicial sobre '+topic+'. Responda em português brasileiro e linguagem simples. Organize em: 1) objetivo; 2) explicação clara; 3) exemplo; 4) um exercício para o estudante responder. Não dê a resposta do exercício.';try{result.textContent=await askAI(prompt,[{role:'user',content:prompt}]);}catch(err){result.textContent='Não consegui preparar a aula. '+(err.message||'Verifique sua conexão.');}finally{button.disabled=false;button.textContent='Preparar outra aula ↻';}}
+function getLocalCommunities(){try{return JSON.parse(localStorage.getItem('orbitaCommunities')||'[]')}catch{return []}}
+function renderCommunities(){
+ const list=document.getElementById('communityList');if(!list)return;
+ const items=getLocalCommunities();
+ if(!items.length){list.innerHTML='<div class="card tile"><p class="muted">Nenhuma comunidade cadastrada neste navegador ainda.</p></div>';return;}
+ list.innerHTML='';
+ for(const item of items){
+  const card=document.createElement('div');card.className='card tile';
+  const title=document.createElement('h3');title.textContent=item.name;
+  const topic=document.createElement('p');topic.textContent=item.topic;
+  const count=document.createElement('p');count.style.marginTop='12px';count.textContent='0 de '+item.capacity+' participantes';
+  const join=document.createElement('button');join.className='btn';join.type='button';join.textContent='Participar grátis';join.disabled=true;join.title='A participação compartilhada será ativada quando a comunidade estiver conectada ao servidor.';
+  card.append(title,topic,count,join);list.append(card);
+ }
+}
+function requestCommunityPix(){
+ const name=document.getElementById('communityName').value.trim();
+ const topic=document.getElementById('communityTopic').value.trim();
+ const raw=document.getElementById('communityCapacity').value;
+ const capacity=Number(raw);
+ const status=document.getElementById('communityCreateStatus');
+ if(!name||!topic){status.textContent='Preencha o nome e o assunto da comunidade.';return;}
+ if(!Number.isInteger(capacity)||capacity<2||capacity>10000){status.textContent='Escolha um limite inteiro entre 2 e 10.000 participantes.';return;}
+ status.textContent='Preparando o Pix de R$ 5,00. A criação só poderá ser concluída após a confirmação manual do pagamento.';
+ createPix('community');
+}
 async function createPix(product){
  const panel=document.getElementById('pixPanel'),status=document.getElementById('pixStatus'),code=document.getElementById('pixCode');
  panel.style.display='block';document.getElementById('pixTitle').textContent=product==='premium'?'Órbita Premium — R$ 10,00/mês':'Criar comunidade — R$ 5,00';document.getElementById('pixDescription').textContent='Gerando cobrança Pix…';code.value='';status.textContent='';
@@ -96,6 +139,7 @@ function applyProfile(){let title=localStorage.getItem('orbitaProfileTitle')||'M
 document.getElementById('photoInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){document.getElementById('profileMessage').textContent='Escolha um arquivo de imagem.';return;}if(file.size>2*1024*1024){document.getElementById('profileMessage').textContent='A imagem deve ter no máximo 2 MB.';e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{pendingPhoto=String(reader.result||'');document.getElementById('profilePhoto').innerHTML='<img src="'+pendingPhoto+'" alt="Prévia da foto">';};reader.readAsDataURL(file);});
 function saveProfile(){const title=document.getElementById('titleInput').value.trim()||'Meu perfil';localStorage.setItem('orbitaProfileTitle',title);if(pendingPhoto)localStorage.setItem('orbitaProfilePhoto',pendingPhoto);applyProfile();pendingPhoto=null;document.getElementById('photoInput').value='';document.getElementById('profileMessage').textContent='Perfil salvo neste navegador!';}
 applyProfile();
+renderCommunities();
 </script>
 </body>
 </html>
