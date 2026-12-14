@@ -134,7 +134,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{disp
         <span id="avatarSaveMessage" class="muted" style="margin-left:10px;font-size:12px" aria-live="polite"></span>
       </div>
       <div style="text-align:center;background:radial-gradient(circle,#354775,#17213b 70%);border-radius:18px;padding:25px">
-        <div id="avatarPreview" style="width:190px;height:210px;margin:0 auto;display:grid;place-items:center"></div><b>Seu avatar</b><div class="muted" style="font-size:12px">Escolha cabelo, roupa e acessórios para montar seu personagem.</div>
+        <div id="avatarPreview" style="width:100%;max-width:300px;height:390px;margin:0 auto;display:grid;place-items:center"></div><b>Seu avatar</b><div class="muted" style="font-size:12px">Escolha cabelo, roupa e acessórios para montar seu personagem.</div>
       </div>
     </div>
     <div class="sectionhead" style="margin-top:22px"><h2>Minha hotbar</h2><span>Itens que você comprou</span></div>
@@ -504,9 +504,13 @@ function setupAdminPanel(){
   if(allMarketCatalog().some(item=>item.name.toLowerCase()===name.toLowerCase())){message.textContent='Já existe um item com esse nome.';return;}
   const item={id:'custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,icon,desc,price,rarity,slot,auraColor:color,auraStyle:slot==='aura'?'custom':undefined,bg:slot==='aura'?'radial-gradient(circle,'+color+',#202b50 70%)':''};
   const items=getCustomCatalog();items.push(item);saveCustomCatalog(items);
+  const inventory=getInventory();
+  if(!inventory.some(x=>x.name===item.name)){
+   inventory.push({...item});localStorage.setItem('orbitaInventory',JSON.stringify(inventory));
+  }
   itemForm.reset();document.getElementById('adminItemIcon').value='🌟';document.getElementById('adminItemPrice').value='500';document.getElementById('adminItemColor').value='#9b8cff';
-  message.textContent='Item adicionado! Ele já aparece na loja.';
-  renderAdminCustomItems();refreshAdminItemSelect();renderMarket();
+  message.textContent='Item criado! Já foi adicionado à sua hotbar e também aparece na loja.';
+  renderHotbar();updateAvatarPreview();renderAdminCustomItems();refreshAdminItemSelect();renderMarket();
  });
  const grantForm=document.getElementById('adminGrantItemForm');
  grantForm?.addEventListener('submit',event=>{
