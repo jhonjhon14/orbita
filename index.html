@@ -170,6 +170,8 @@ function avatarSvg(){
  const clothes=document.getElementById('avatarClothes')?.value||'#477bd1';
  const accessory=document.getElementById('avatarAccessory')?.value||'none';
  const equipped=getEquipped();
+ const hasAura=equipped.some(item=>item.name==='Aura Estelar');
+ const hasGalacticCap=equipped.some(item=>item.name==='Boné Galáctico');
  let hairShape='';
  if(hair==='short') hairShape='<path d="M67 94 Q58 38 119 34 Q181 37 173 100 L161 83 Q151 66 132 68 Q99 73 78 94Z" fill="'+hairColor+'"/>';
  if(hair==='curly') hairShape='<path d="M68 98 Q52 76 65 61 Q59 40 83 42 Q91 20 112 36 Q133 17 147 40 Q173 31 177 59 Q190 77 171 99 L158 78 Q143 65 126 69 Q96 69 80 94Z" fill="'+hairColor+'"/>';
@@ -183,7 +185,9 @@ function avatarSvg(){
  if(accessory==='headphones') extra='<g fill="none" stroke="#343c59" stroke-width="10"><path d="M64 103V86 Q64 35 120 35 Q176 35 176 86V103"/><rect x="56" y="94" width="18" height="38" rx="8" fill="#7e72d8" stroke="none"/><rect x="166" y="94" width="18" height="38" rx="8" fill="#7e72d8" stroke="none"/></g>';
  if(accessory==='earrings') extra='<g fill="#f4c64e"><circle cx="67" cy="128" r="6"/><circle cx="173" cy="128" r="6"/></g>';
  if(accessory==='scarf') extra='<path d="M78 174 Q119 191 162 174 L174 204 Q122 223 66 202Z" fill="#e05b63"/>';
- return '<svg viewBox="0 0 240 260" width="100%" height="100%" role="img" aria-label="Avatar personalizado" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="246" rx="82" ry="9" fill="#10182b" opacity=".35"/><path d="M35 250 Q40 184 92 177 L148 177 Q200 184 205 250Z" fill="'+clothes+'"/><path d="M94 163h52v32q-26 22-52 0Z" fill="'+skin+'"/><path d="M72 103 Q70 66 120 64 Q170 66 168 103 L162 140 Q154 173 120 178 Q86 173 78 140Z" fill="'+skin+'"/><path d="M72 111 Q54 105 62 132 Q67 145 80 140 M168 111 Q186 105 178 132 Q173 145 160 140" fill="'+skin+'"/>'+hairShape+'<ellipse cx="101" cy="117" rx="5" ry="7" fill="#29212a"/><ellipse cx="139" cy="117" rx="5" ry="7" fill="#29212a"/><path d="M109 143 Q120 153 131 143" fill="none" stroke="#8b4544" stroke-width="4" stroke-linecap="round"/><path d="M89 101 Q101 94 111 101 M129 101 Q139 94 151 101" fill="none" stroke="'+hairColor+'" stroke-width="4" stroke-linecap="round"/>'+extra+(equipped?'<g><circle cx="190" cy="42" r="25" fill="#26385f" stroke="#f3d18c" stroke-width="3"/><text x="190" y="51" text-anchor="middle" font-size="25">'+equipped.icon+'</text></g>':'')+'</svg>';
+ const auraLayer=hasAura?'<g fill="none" stroke-linecap="round"><path d="M83 190 Q28 159 47 105 Q55 82 78 75" stroke="#ffe08a" stroke-width="13" opacity=".22"/><path d="M157 190 Q212 159 193 105 Q185 82 162 75" stroke="#ffe08a" stroke-width="13" opacity=".22"/><path d="M83 190 Q28 159 47 105 Q55 82 78 75" stroke="#ffe8a8" stroke-width="3" opacity=".95"/><path d="M157 190 Q212 159 193 105 Q185 82 162 75" stroke="#ffe8a8" stroke-width="3" opacity=".95"/><circle cx="47" cy="105" r="5" fill="#fff0bd" stroke="none"/><circle cx="193" cy="105" r="5" fill="#fff0bd" stroke="none"/></g>':'';
+ const itemCap=hasGalacticCap?'<g><path d="M67 84 Q71 39 120 37 Q168 39 174 84 L160 91 Q119 77 79 93Z" fill="#438de8" stroke="#2454a0" stroke-width="3"/><path d="M116 79 Q160 73 190 94 Q157 107 116 92Z" fill="#2e68bd" stroke="#2454a0" stroke-width="3"/><path d="M93 48 Q120 34 148 48" fill="none" stroke="#8bc4ff" stroke-width="4" stroke-linecap="round"/></g>':'';
+ return '<svg viewBox="0 0 240 260" width="100%" height="100%" role="img" aria-label="Avatar personalizado" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="246" rx="82" ry="9" fill="#10182b" opacity=".35"/>'+auraLayer+'<path d="M35 250 Q40 184 92 177 L148 177 Q200 184 205 250Z" fill="'+clothes+'"/><path d="M94 163h52v32q-26 22-52 0Z" fill="'+skin+'"/><path d="M72 103 Q70 66 120 64 Q170 66 168 103 L162 140 Q154 173 120 178 Q86 173 78 140Z" fill="'+skin+'"/><path d="M72 111 Q54 105 62 132 Q67 145 80 140 M168 111 Q186 105 178 132 Q173 145 160 140" fill="'+skin+'"/>'+hairShape+itemCap+'<ellipse cx="101" cy="117" rx="5" ry="7" fill="#29212a"/><ellipse cx="139" cy="117" rx="5" ry="7" fill="#29212a"/><path d="M109 143 Q120 153 131 143" fill="none" stroke="#8b4544" stroke-width="4" stroke-linecap="round"/><path d="M89 101 Q101 94 111 101 M129 101 Q139 94 151 101" fill="none" stroke="'+hairColor+'" stroke-width="4" stroke-linecap="round"/>'+extra+equipped.filter(item=>item.name!=='Aura Estelar'&&item.name!=='Boné Galáctico').map(item=>'<g><circle cx="190" cy="'+(42+equipped.indexOf(item)*48)+'" r="23" fill="#26385f" stroke="#f3d18c" stroke-width="3"/><text x="190" y="'+(51+equipped.indexOf(item)*48)+'" text-anchor="middle" font-size="24">'+item.icon+'</text></g>').join('')+'</svg>';
 }
 function updateAvatarPreview(){
  const svg=avatarSvg();
@@ -313,13 +317,19 @@ async function startStudyMission(){
 }
 function join(b){b.textContent='Solicitação enviada';b.disabled=true;b.style.opacity='.65'}
 function getInventory(){try{return JSON.parse(localStorage.getItem('orbitaInventory')||'[]')}catch(e){return []}}
-function getEquipped(){try{return JSON.parse(localStorage.getItem('orbitaEquipped')||'null')}catch(e){return null}}
+function getEquipped(){try{const value=JSON.parse(localStorage.getItem('orbitaEquipped')||'[]');return Array.isArray(value)?value:(value?[value]:[])}catch(e){return []}}
 function renderHotbar(){
  const el=document.getElementById('avatarHotbar');if(!el)return;
  const items=getInventory(), equipped=getEquipped();
- el.innerHTML=items.length?items.map((item,i)=>'<button class="btn '+(equipped&&equipped.name===item.name?'primary':'')+'" type="button" onclick="equipItem('+i+')" title="Equipar '+item.name+'">'+item.icon+' '+item.name+(equipped&&equipped.name===item.name?' · Equipado':' · Equipar')+'</button>').join(''):'<span class="muted">Você ainda não tem itens. Visite o Mercado!</span>';
+ el.innerHTML=items.length?items.map((item,i)=>{const active=equipped.some(x=>x.name===item.name);return '<button class="btn '+(active?'primary':'')+'" type="button" onclick="equipItem('+i+')" title="'+(active?'Remover do boneco':'Equipar no boneco')+'">'+item.icon+' '+item.name+(active?' · Equipado':' · Equipar')+'</button>';}).join(''):'<span class="muted">Você ainda não tem itens. Visite o Mercado!</span>';
 }
-function equipItem(index){const items=getInventory();if(!items[index])return;localStorage.setItem('orbitaEquipped',JSON.stringify(items[index]));renderHotbar();updateAvatarPreview();}
+function equipItem(index){
+ const items=getInventory();if(!items[index])return;
+ const equipped=getEquipped(), item=items[index], exists=equipped.some(x=>x.name===item.name);
+ const next=exists?equipped.filter(x=>x.name!==item.name):[...equipped,item];
+ localStorage.setItem('orbitaEquipped',JSON.stringify(next));
+ renderHotbar();updateAvatarPreview();
+}
 let coins=1250;
 function buy(b,c,name,icon){
  if(coins<c){alert('Moedas demonstrativas insuficientes.');return;}
