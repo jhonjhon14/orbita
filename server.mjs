@@ -223,6 +223,16 @@ const server = http.createServer(async (req,res) => {
       return send(res,200,{reply});
     } catch(err) { return send(res,400,{error:err.message||'Não foi possível processar a mensagem.'}); }
   }
+  const staticFiles = {
+    '/manifest.webmanifest': ['manifest.webmanifest','application/manifest+json; charset=utf-8'],
+    '/sw.js': ['sw.js','application/javascript; charset=utf-8'],
+    '/icon.svg': ['icon.svg','image/svg+xml']
+  };
+  if (req.method==='GET' && staticFiles[url.pathname]) {
+    const [file,type]=staticFiles[url.pathname];
+    const content=await readFile(resolve(ROOT,file));
+    return send(res,200,content,type);
+  }
   if (req.method==='GET'&&(url.pathname==='/'||url.pathname==='/index.html')) {
     const html=await readFile(resolve(ROOT,'index.html'));
     return send(res,200,html,'text/html; charset=utf-8');
