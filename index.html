@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Órbita IA: sua inteligência pessoal para conversar, aprender e descobrir.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
 <title>Órbita IA</title>
 <style>
 :root{--bg:#0b1020;--panel:#121a30;--panel2:#18233e;--line:#263453;--text:#eef3ff;--muted:#9baaca;--purple:#9b8cff;--cyan:#64d8e8}
@@ -26,7 +31,7 @@
  <div class="sidebottom"><div class="avatarrow"><div class="avatar" id="sidePhoto">✦</div><div class="profiletxt"><b id="sideTitle" style="font-size:12px">Meu perfil</b><div class="tiny muted">Órbita IA</div></div></div></div>
 </aside>
 <main class="main">
- <div class="top"><div class="crumb">Órbita <span style="color:#5d6c8d">/</span> <b id="crumb">Início</b></div><span class="pill">✦ Assistente de IA</span></div>
+ <div class="top"><div class="crumb">Órbita <span style="color:#5d6c8d">/</span> <b id="crumb">Início</b></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="btn" id="installAppButton" type="button" style="display:none;padding:7px 11px;font-size:12px">Instalar Órbita</button><span class="pill">✦ Assistente de IA</span></div></div>
  <section class="page active" id="home">
   <div class="hero">
    <div class="hero-copy"><div class="eyebrow">Sua inteligência pessoal</div><h1>Ideias, respostas<br><span style="color:#a99cff">e descobertas.</span></h1><p>Converse com a Órbita, tire dúvidas, organize ideias e aprenda sobre qualquer assunto em um só lugar.</p><div class="actions"><button class="btn primary" onclick="go('chat')">Conversar com a IA ↗</button><button class="btn" onclick="go('study')">Abrir Modo Estudo</button></div></div>
@@ -198,6 +203,29 @@ applyProfile();
 applyProfilePlan();
 updateChatModeUI();
 renderCommunities();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(error => console.warn('Órbita offline support unavailable:', error)));
+}
+let deferredInstallPrompt = null;
+const installButton = document.getElementById('installAppButton');
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton) installButton.style.display = 'inline-flex';
+});
+if (installButton) installButton.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.style.display = 'none';
+});
+window.addEventListener('appinstalled', () => {
+  if (installButton) installButton.style.display = 'none';
+  deferredInstallPrompt = null;
+});
 </script>
 </body>
 </html>
