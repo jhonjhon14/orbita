@@ -1,0 +1,42 @@
+{
+  "name": "orbita-desktop",
+  "version": "1.0.0",
+  "description": "Aplicativo desktop da Órbita IA",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^34.3.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.orbita.desktop",
+    "productName": "Órbita IA",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Órbita IA"
+    }
+  }
+}
