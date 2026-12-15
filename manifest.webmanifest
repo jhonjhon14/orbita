@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Órbita IA",
+  "short_name": "Órbita",
+  "description": "Sua inteligência pessoal para conversar, aprender e descobrir.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}
