@@ -226,7 +226,9 @@ const server = http.createServer(async (req,res) => {
   const staticFiles = {
     '/manifest.webmanifest': ['manifest.webmanifest','application/manifest+json; charset=utf-8'],
     '/sw.js': ['sw.js','application/javascript; charset=utf-8'],
-    '/icon.svg': ['icon.svg','image/svg+xml']
+    '/icon.svg': ['icon.svg','image/svg+xml'],
+    '/robots.txt': ['robots.txt','text/plain; charset=utf-8'],
+    '/sitemap.xml': ['sitemap.xml','application/xml; charset=utf-8']
   };
   if (req.method==='GET' && staticFiles[url.pathname]) {
     const [file,type]=staticFiles[url.pathname];
