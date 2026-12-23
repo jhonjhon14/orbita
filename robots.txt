@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orbita-sb1r.onrender.com/sitemap.xml
